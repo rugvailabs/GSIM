@@ -11,7 +11,9 @@ body {
 
 /* Nav hover underline — Astryx exposes no `hover` theming key for
    top-nav-item, so this uses its documented data-attribute escape hatch
-   (astryx docs styling/styling-advanced) rather than a theme override. */
-.astryx-top-nav-item[data-selected="false"]:hover {
+   (astryx docs styling/styling-advanced) rather than a theme override.
+   Astryx only emits data-selected="true" when selected and omits the
+   attribute otherwise (never "false"), so exclude by presence, not value. */
+.astryx-top-nav-item:hover:not([data-selected="true"]) {
   box-shadow: inset 0 -2px 0 0 rgba(1, 41, 91, 0.3);
 }

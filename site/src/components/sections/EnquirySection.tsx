@@ -10,7 +10,23 @@ import {mailHref, mapsHref, telHref, SITE} from '@/lib/site-config';
 
 const MATERIAL_OPTIONS = MATERIALS.map((m) => ({value: m.slug, label: m.name}));
 
-type Status = 'idle' | 'submitting' | 'success' | 'error';
+type Status = 'idle' | 'submitting' | 'handed-off';
+type FieldErrors = Partial<Record<'name' | 'phone' | 'email' | 'message', string>>;
+
+function buildMailto(data: {name: string; phone: string; email: string; material: string; message: string}) {
+  const subject = `Quote Request — ${data.name}`;
+  const materialLabel = MATERIALS.find((m) => m.slug === data.material)?.name;
+  const lines = [
+    `Name: ${data.name}`,
+    `Phone: ${data.phone}`,
+    `Email: ${data.email}`,
+    materialLabel ? `Material needed: ${materialLabel}` : null,
+    '',
+    'Project details:',
+    data.message,
+  ].filter((l): l is string => l !== null);
+  return `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+}
 
 export function EnquirySection() {
   const [name, setName] = useState('');
@@ -19,35 +35,44 @@ export function EnquirySection() {
   const [material, setMaterial] = useState<string | null>(null);
   const [message, setMessage] = useState('');
   const [status, setStatus] = useState<Status>('idle');
-  const [error, setError] = useState('');
+  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
 
-  async function handleSubmit(e: React.FormEvent) {
+  function validate(): FieldErrors {
+    const errors: FieldErrors = {};
+    if (!name.trim()) errors.name = 'Required';
+    if (!phone.trim()) errors.phone = 'Required';
+    if (!email.trim()) errors.email = 'Required';
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) errors.email = 'Enter a valid email address';
+    if (!message.trim()) errors.message = 'Required';
+    return errors;
+  }
+
+  function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    setError('');
-
-    if (!name.trim() || !phone.trim() || !email.trim() || !message.trim()) {
-      setError('Please fill in all required fields.');
-      return;
-    }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      setError('Please enter a valid email address.');
-      return;
-    }
+    const errors = validate();
+    setFieldErrors(errors);
+    if (Object.keys(errors).length > 0) return;
 
     setStatus('submitting');
-    try {
-      const res = await fetch('/api/enquiry', {
-        method: 'POST',
-        headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({name, phone, email, material: material ?? '', message}),
-      });
-      if (!res.ok) throw new Error('request failed');
-      setStatus('success');
-    } catch {
-      setStatus('error');
-      setError('Something went wrong sending your enquiry. Please call or email us directly.');
-    }
+    const payload = {name, phone, email, material: material ?? '', message};
+
+    // Best-effort server log — not the delivery mechanism, so its outcome
+    // never gates the success state below (see DESIGN.md: don't claim
+    // delivery until it's actually connected).
+    fetch('/api/enquiry', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(payload),
+    }).catch(() => {});
+
+    // Real delivery mechanism: hands the enquiry to the user's own email
+    // client, addressed to GSIM. No backend email credentials required.
+    window.location.href = buildMailto(payload);
+    setStatus('handed-off');
   }
+
+  const inputStatus = (field: keyof FieldErrors) =>
+    fieldErrors[field] ? {type: 'error' as const, message: fieldErrors[field]} : undefined;
 
   return (
     <section id="enquiry" className="bg-white">
@@ -99,40 +124,54 @@ export function EnquirySection() {
           </dl>
         </div>
 
-        {status === 'success' ? (
+        {status === 'handed-off' ? (
           <div className="flex flex-col items-start justify-center border border-border p-10">
-            <p className="font-heading text-2xl text-[#01295B]">Enquiry sent.</p>
+            <p className="font-heading text-2xl text-[#01295B]">Almost done.</p>
             <p className="mt-3 text-primary/75">
-              Thank you — we&apos;ve received your request and will follow up shortly. For urgent requirements, call{' '}
+              Your email app should have opened with this enquiry addressed to {SITE.email} — please hit send there
+              to complete your request. If it didn&apos;t open, call{' '}
               <a href={telHref(SITE.phonePrimary)} className="text-[#01295B] hover:underline">
                 {SITE.phonePrimary}
-              </a>
-              .
+              </a>{' '}
+              or email us directly.
             </p>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
-            <TextInput label="Full Name" value={name} onChange={setName} isRequired autoComplete="name" />
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+          <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
+            <TextInput
+              label="Full Name"
+              size="lg"
+              value={name}
+              onChange={setName}
+              isRequired
+              autoComplete="name"
+              status={inputStatus('name')}
+            />
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
               <TextInput
                 label="Phone"
+                size="lg"
                 type="tel"
                 value={phone}
                 onChange={setPhone}
                 isRequired
                 autoComplete="tel"
+                status={inputStatus('phone')}
               />
               <TextInput
                 label="Email"
+                size="lg"
                 type="email"
                 value={email}
                 onChange={setEmail}
                 isRequired
                 autoComplete="email"
+                status={inputStatus('email')}
               />
             </div>
             <Selector
               label="Material Needed"
+              size="lg"
               options={MATERIAL_OPTIONS}
               value={material}
               onChange={setMaterial}
@@ -142,24 +181,20 @@ export function EnquirySection() {
             />
             <TextArea
               label="Project Details"
+              size="lg"
               value={message}
               onChange={setMessage}
               isRequired
-              rows={4}
+              rows={5}
               placeholder="Project type, location, volume and timeline"
+              status={inputStatus('message')}
             />
-
-            {error && (
-              <p role="alert" className="text-sm text-error">
-                {error}
-              </p>
-            )}
 
             <Button
               type="submit"
               variant="primary"
               size="lg"
-              label={status === 'submitting' ? 'Sending…' : 'Submit Enquiry'}
+              label={status === 'submitting' ? 'Opening your email app…' : 'Submit Enquiry'}
               isLoading={status === 'submitting'}
               width="100%"
             />

@@ -32,7 +32,7 @@ These values are centralized in `site/src/lib/site-config.ts` (`SITE` object) �
 
 Implemented as the `gsim` Astryx theme (`site/src/themes/gsim/gsimTheme.ts`, extends `@astryxdesign/theme-neutral`). Rules: navy-dominant, amber at <5% of any viewport, no gradients except legibility scrims over photography, no glassmorphism.
 
-**Theme-level component overrides** (not page-level hacks — this is why the first build read as a generic template): `Button` is sharp-cornered (0 radius), uppercase, tracked, no shadow; `TopNavItem` is uppercase/tracked with an amber underline on the selected state instead of Astryx's default pill fill. Any further "this part of the UI should look different everywhere" change belongs in `gsimTheme.ts`, not in a component's `className`.
+**Theme-level component overrides** (not page-level hacks — this is why the first build read as a generic template): `Button` is sharp-cornered (0 radius), uppercase, tracked, no shadow, with a `primary` and `secondary` variant plus a custom **`inverted`** variant (white border/text) reserved for buttons placed over dark photography (shortcut: hardcoded white, only safe on dark backgrounds — see the variant's comment in `gsimTheme.ts`). `TopNavItem` is uppercase/tracked with an amber underline on the selected state instead of Astryx's default pill fill; a hover underline is added via `globals.css` targeting `.astryx-top-nav-item[data-selected="false"]:hover` — Astryx's theme system has no `hover` state key for this component, so this uses its documented data-attribute CSS escape hatch (`astryx docs styling/styling-advanced`) instead. Any further "this part of the UI should look different everywhere" change belongs in `gsimTheme.ts` first; reach for the CSS escape hatch only when the theme genuinely has no key for it.
 
 ## Typography
 
@@ -65,3 +65,11 @@ Shown as a typographic list (`site/src/lib/materials.ts` → `CEMENT_BRANDS`), n
 ## Gypsum Plaster
 
 Included in the Material Explorer (`materials.ts`, slug `gypsum-plaster`) flagged `status: 'pending-confirmation'`, rendered with a visible "Pending confirmation" tag. Only the facts provided are used (Gypcrete brand, 25kg bags, smooth finish) — no invented specs, certifications or pricing.
+
+## Construction Journey illustration
+
+The signature interactive section (`ConstructionJourney.tsx`) is a custom line-art building elevation (plain SVG, no external illustration library), drawn as five stacked groups — foundation, structure, walls, surfaces/openings, finishing/roof — matching the five journey stages. Each group starts in a muted stone stroke and switches to amber via a `toggleClass` ScrollTrigger as its stage scrolls into view, and **stays** amber through the rest of the journey (`endTrigger` set to the *last* stage, not its own) so the illustration reads as the building progressively completing, not flickering per-section. Hidden below `lg` (no empty reserved column on mobile/tablet — the text list stands alone there). Under reduced motion, every group simply renders in its default muted state, fully legible with no interaction required.
+
+## Enquiry delivery mechanism
+
+The Request a Quote form does **not** claim server-side delivery it doesn't have. On submit it (a) best-effort POSTs to `/api/enquiry` (validates + logs server-side only — no email provider wired), and (b) opens a `mailto:` link pre-filled to `SITE.email` with the enquiry as the body, which is the actual delivery path today (routes through the visitor's own mail client). The success state is phrased accordingly ("your email app should have opened... hit send to complete") rather than claiming the enquiry was received. Replace step (b) with a real transactional-email integration (Resend/SMTP) once credentials are available, and only then change the copy to claim delivery.

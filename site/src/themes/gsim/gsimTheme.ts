@@ -43,6 +43,17 @@ export const gsimTheme = defineTheme({
         borderColor: 'currentColor',
         boxShadow: 'none',
       },
+      // shortcut: hardcoded white, only used over dark photography (Hero).
+      // Upgrade to a surface-aware (onDark/onLight) token if a secondary
+      // button is ever needed on a light section too.
+      'variant:inverted': {
+        backgroundColor: 'transparent',
+        borderWidth: '1px',
+        borderStyle: 'solid',
+        borderColor: 'rgba(255,255,255,0.55)',
+        color: '#FFFFFF',
+        boxShadow: 'none',
+      },
     },
     'top-nav': {
       base: {
@@ -59,6 +70,8 @@ export const gsimTheme = defineTheme({
         fontSize: '0.8125rem',
         borderRadius: '0px',
         backgroundColor: 'transparent',
+        boxShadow: 'inset 0 -2px 0 0 transparent',
+        transition: 'box-shadow 200ms ease, color 200ms ease',
       },
       selected: {
         backgroundColor: 'transparent',

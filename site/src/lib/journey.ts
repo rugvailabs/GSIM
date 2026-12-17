@@ -15,17 +15,23 @@ export const JOURNEY: JourneyStage[] = [
   {
     stage: '02',
     title: 'Structure',
-    materials: ['Bricks', 'Blocks', 'Steel & TMT Bars'],
-    description: 'Walling and structural materials delivered in sequence as the build rises floor by floor.',
+    materials: ['Steel & TMT Bars', 'Cement'],
+    description: 'The structural frame rises — reinforced columns and slabs, delivered in sequence as the build climbs.',
   },
   {
     stage: '03',
+    title: 'Walls',
+    materials: ['Bricks', 'Blocks'],
+    description: 'Walling materials enclose the frame — bricks and blocks delivered floor by floor as work progresses.',
+  },
+  {
+    stage: '04',
     title: 'Surfaces',
     materials: ['Tiles', 'Flooring'],
     description: 'Interior and exterior surface materials, specified and supplied to match the project’s finish schedule.',
   },
   {
-    stage: '04',
+    stage: '05',
     title: 'Finishing',
     materials: ['Parking Pavers', 'Flooring'],
     description: 'Hardscape and final finishing materials complete the site — driveways, parking and ground-level surfaces.',

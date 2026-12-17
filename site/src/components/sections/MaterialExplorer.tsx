@@ -26,11 +26,19 @@ export function MaterialExplorer() {
                   type="button"
                   onMouseEnter={() => setActive(index)}
                   onFocus={() => setActive(index)}
-                  className={`flex w-full items-center gap-6 py-5 text-left transition-colors ${
+                  onClick={() => setActive(index)}
+                  aria-current={active === index ? 'true' : undefined}
+                  className={`flex w-full items-center gap-6 py-5 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F9AB10] ${
                     active === index ? 'text-[#01295B]' : 'text-primary/70 hover:text-primary/90'
                   }`}
                 >
-                  <span className="font-heading text-sm tabular-nums">{String(index + 1).padStart(2, '0')}</span>
+                  <span
+                    className={`font-heading text-sm tabular-nums transition-colors ${
+                      active === index ? 'text-[#F9AB10]' : 'text-primary/40'
+                    }`}
+                  >
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
                   <span className="font-heading text-xl tracking-tight md:text-2xl">{material.name}</span>
                   {material.status === 'pending-confirmation' && (
                     <span className="ml-auto text-[0.6875rem] uppercase tracking-[0.15em] text-[#B5790B]">
@@ -50,13 +58,13 @@ export function MaterialExplorer() {
                 alt={`Illustrative photograph representing ${material.name}`}
                 fill
                 sizes="(min-width: 1024px) 58vw, 100vw"
-                className={`object-cover transition-opacity duration-500 ${
-                  active === index ? 'opacity-100' : 'opacity-0'
+                className={`object-cover transition-[opacity,transform] duration-700 ease-out ${
+                  active === index ? 'opacity-100 scale-100' : 'opacity-0 scale-105'
                 }`}
               />
             ))}
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-            <p className="absolute bottom-0 left-0 right-0 p-6 text-sm text-white/90 md:text-base">
+            <p key={current.slug} className="absolute bottom-0 left-0 right-0 p-6 text-sm text-white/90 md:text-base">
               {current.description}
             </p>
           </div>

@@ -29,47 +29,56 @@ export function SiteHeader() {
 
   return (
     <header
-      className={`sticky top-0 z-50 border-b transition-shadow ${
+      className={`sticky top-0 z-50 border-b transition-[box-shadow,padding] duration-300 ${
         isScrolled ? 'border-border shadow-sm' : 'border-transparent'
       } bg-[#F6F3EC]/95 backdrop-blur-sm`}
     >
-      <TopNav
-        label="Primary"
-        heading={
-          <Link href="/" aria-label="GSIM Construction Materials — home" className="flex items-center">
-            <Image src="/images/logo-gsim.png" alt="GSIM" width={160} height={108} className="h-11 w-auto" priority />
-          </Link>
-        }
-        startContent={
-          <div className="hidden lg:flex items-center gap-1">
-            {NAV_ITEMS.map((item) => (
-              <TopNavItem
-                key={item.href}
-                as={Link}
-                href={item.href}
-                label={item.label}
-                isSelected={pathname === item.href}
+      <div className={`mx-auto max-w-[1600px] px-6 md:px-12 ${isScrolled ? 'py-2' : 'py-4'} transition-[padding] duration-300`}>
+        <TopNav
+          label="Primary"
+          heading={
+            <Link href="/" aria-label="GSIM Construction Materials — home" className="flex items-center">
+              <Image
+                src="/images/logo-gsim.png"
+                alt="GSIM"
+                width={200}
+                height={135}
+                className={`w-auto transition-[height] duration-300 ${isScrolled ? 'h-12' : 'h-16'}`}
+                priority
               />
-            ))}
-          </div>
-        }
-        endContent={
-          <div className="flex items-center gap-2">
-            <div className="hidden lg:block">
-              <Button as={Link} href={QUOTE_HREF} variant="primary" label="Request a Quote" />
+            </Link>
+          }
+          startContent={
+            <div className="hidden lg:flex items-center gap-2">
+              {NAV_ITEMS.map((item) => (
+                <TopNavItem
+                  key={item.href}
+                  as={Link}
+                  href={item.href}
+                  label={item.label}
+                  isSelected={pathname === item.href}
+                />
+              ))}
             </div>
-            <div className="lg:hidden">
-              <Button
-                variant="ghost"
-                isIconOnly
-                label="Open menu"
-                icon={<Icon icon="menu" />}
-                onClick={() => setIsMenuOpen(true)}
-              />
+          }
+          endContent={
+            <div className="flex items-center gap-3">
+              <div className="hidden lg:block">
+                <Button as={Link} href={QUOTE_HREF} variant="primary" label="Request a Quote" />
+              </div>
+              <div className="lg:hidden">
+                <Button
+                  variant="ghost"
+                  isIconOnly
+                  label="Open menu"
+                  icon={<Icon icon="menu" />}
+                  onClick={() => setIsMenuOpen(true)}
+                />
+              </div>
             </div>
-          </div>
-        }
-      />
+          }
+        />
+      </div>
 
       <Drawer isOpen={isMenuOpen} onOpenChange={setIsMenuOpen} label="Site navigation" side="end" padding={4}>
         <VStack gap={1} padding={2}>

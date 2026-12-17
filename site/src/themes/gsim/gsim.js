@@ -422,6 +422,14 @@ export const gsimTheme = {
         "borderStyle": "solid",
         "borderColor": "currentColor",
         "boxShadow": "none"
+      },
+      "variant:inverted": {
+        "backgroundColor": "transparent",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColor": "rgba(255,255,255,0.55)",
+        "color": "#FFFFFF",
+        "boxShadow": "none"
       }
     },
     "badge": {
@@ -561,7 +569,9 @@ export const gsimTheme = {
         "fontWeight": "500",
         "fontSize": "0.8125rem",
         "borderRadius": "0px",
-        "backgroundColor": "transparent"
+        "backgroundColor": "transparent",
+        "boxShadow": "inset 0 -2px 0 0 transparent",
+        "transition": "box-shadow 200ms ease, color 200ms ease"
       },
       "selected": {
         "backgroundColor": "transparent",

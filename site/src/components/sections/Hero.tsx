@@ -89,8 +89,8 @@ export function Hero() {
           sizes="100vw"
           className="object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#01295B] via-[#01295B]/50 to-[#01295B]/10" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#01295B]/40 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#01295B] via-[#01295B]/60 to-[#01295B]/15" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#01295B]/45 via-transparent to-transparent" />
       </div>
 
       {/* Edge index rail — decorative only, CSS-driven, never gated on JS */}
@@ -131,7 +131,7 @@ export function Hero() {
           ref={bodyRef}
           className="mt-10 flex flex-col gap-8 border-t border-white/15 pt-8 lg:flex-row lg:items-end lg:justify-between"
         >
-          <p className="max-w-xl text-lg text-white/80">
+          <p className="max-w-xl text-base text-white/90 sm:text-lg">
             Cement, bricks, blocks, mixtures, steel &amp; TMT bars, tiles, flooring and pavers — sourced, staged and
             delivered at the volume houses, villas, gated communities, apartments and commercial developments
             demand.
@@ -139,7 +139,7 @@ export function Hero() {
 
           <div className="flex flex-wrap items-center gap-4">
             <Button as={Link} href={QUOTE_HREF} variant="primary" size="lg" label="Request a Quote" />
-            <Button as={Link} href="#materials" variant="secondary" size="lg" label="View Material Solutions" />
+            <Button as={Link} href="#materials" variant="inverted" size="lg" label="View Material Solutions" />
           </div>
         </div>
       </div>

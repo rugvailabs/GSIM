@@ -51,12 +51,13 @@ export function ProjectApplications() {
           <figure
             key={application.image}
             data-application-card
-            className="relative aspect-[4/5] w-[78vw] shrink-0 snap-start overflow-hidden sm:w-[48vw] lg:w-[30vw]"
+            className="relative aspect-[4/5] w-[78vw] shrink-0 snap-start overflow-hidden bg-[#0E2440] sm:w-[48vw] lg:w-[30vw]"
           >
             <Image
               src={application.image}
               alt={`Illustrative photograph — ${application.caption}`}
               fill
+              loading="eager"
               sizes="(min-width: 1024px) 30vw, (min-width: 640px) 48vw, 78vw"
               className="object-cover"
             />

@@ -3,50 +3,52 @@
 import {useGSAP} from '@gsap/react';
 import gsap from 'gsap';
 import {ScrollTrigger} from 'gsap/ScrollTrigger';
-import {useRef} from 'react';
-import {JOURNEY} from '@/lib/journey';
+import dynamic from 'next/dynamic';
+import {useRef, useState} from 'react';
+import {BuildingFallbackSVG} from '@/components/sections/journey/BuildingFallbackSVG';
+import {CONSTRUCTION_STAGES} from '@/lib/journey';
+import {usePrefersReducedMotion} from '@/lib/usePrefersReducedMotion';
+import {useWebglSupport} from '@/lib/useWebglSupport';
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-const MUTED = 'stroke-[#D8D2C2]';
-const BUILT = '[&.is-built]:stroke-[#F9AB10]';
-const MUTED_FILL = 'fill-[#D8D2C2]';
-const BUILT_FILL = '[&.is-built]:fill-[#F9AB10]';
+const BuildingScene = dynamic(() => import('./journey/BuildingScene').then((m) => m.BuildingScene), {
+  ssr: false,
+  loading: () => null,
+});
 
 export function ConstructionJourney() {
   const container = useRef<HTMLDivElement>(null);
-  const groupRefs = useRef<Array<SVGGElement | null>>([]);
+  const [activeStage, setActiveStage] = useState(0);
+  const webglOk = useWebglSupport();
+  const reducedMotion = usePrefersReducedMotion();
+  // Under reduced motion, show the completed building rather than driving
+  // activeStage from scroll — see DESIGN.md's static-fallback rule.
+  const effectiveStage = reducedMotion ? CONSTRUCTION_STAGES.length - 1 : activeStage;
 
   useGSAP(
     () => {
-      const mm = gsap.matchMedia();
-
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
-        const stageEls = Array.from(container.current?.querySelectorAll('[data-stage]') ?? []);
-        const triggers: ScrollTrigger[] = [];
-        const lastStage = stageEls[stageEls.length - 1];
-
-        groupRefs.current.forEach((group, index) => {
-          const stageEl = stageEls[index];
-          if (!group || !stageEl || !lastStage) return;
-          triggers.push(
-            ScrollTrigger.create({
-              trigger: stageEl,
-              start: 'top 65%',
-              endTrigger: lastStage,
-              end: 'bottom 55%',
-              toggleClass: {targets: group, className: 'is-built'},
-            }),
-          );
-        });
-
-        return () => triggers.forEach((t) => t.kill());
-      });
-
-      return () => mm.revert();
+      if (reducedMotion) return undefined;
+      const stageEls = Array.from(container.current?.querySelectorAll<HTMLElement>('[data-stage]') ?? []);
+      const triggers = stageEls.map((el, index) =>
+        ScrollTrigger.create({
+          trigger: el,
+          start: 'top 65%',
+          end: 'bottom 35%',
+          onEnter: () => setActiveStage(index),
+          onEnterBack: () => setActiveStage(index),
+        }),
+      );
+      return () => triggers.forEach((t) => t.kill());
     },
-    {scope: container},
+    {scope: container, dependencies: [reducedMotion]},
   );
+
+  function selectStage(index: number) {
+    setActiveStage(index);
+    const el = container.current?.querySelectorAll<HTMLElement>('[data-stage]')[index];
+    el?.scrollIntoView({behavior: reducedMotion ? 'auto' : 'smooth', block: 'center'});
+  }
 
   return (
     <section id="journey" ref={container} className="relative bg-white">
@@ -58,108 +60,66 @@ export function ConstructionJourney() {
           <span className="hidden sm:block text-sm uppercase tracking-[0.25em] text-primary/50">05 — Sequence</span>
         </div>
 
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[340px_1fr] lg:gap-20">
-          <div className="hidden lg:block">
-            <div className="sticky top-32">
-              <svg viewBox="0 0 240 640" width="100%" aria-hidden="true" className="block max-h-[640px]">
-                {/* Foundation — footing slab + hatch */}
-                <g
-                  ref={(el) => {
-                    groupRefs.current[0] = el;
-                  }}
-                  className={`${MUTED} ${BUILT} transition-colors duration-500`}
-                  fill="none"
-                  strokeWidth="3"
-                >
-                  <rect x="30" y="600" width="180" height="18" />
-                  <line x1="45" y1="618" x2="35" y2="636" />
-                  <line x1="85" y1="618" x2="75" y2="636" />
-                  <line x1="125" y1="618" x2="115" y2="636" />
-                  <line x1="165" y1="618" x2="155" y2="636" />
-                  <line x1="205" y1="618" x2="195" y2="636" />
-                </g>
-
-                {/* Structure — columns + floor beams */}
-                <g
-                  ref={(el) => {
-                    groupRefs.current[1] = el;
-                  }}
-                  className={`${MUTED} ${BUILT} transition-colors duration-500`}
-                  fill="none"
-                  strokeWidth="3"
-                >
-                  <line x1="50" y1="600" x2="50" y2="200" />
-                  <line x1="120" y1="600" x2="120" y2="200" />
-                  <line x1="190" y1="600" x2="190" y2="200" />
-                  <line x1="35" y1="470" x2="205" y2="470" />
-                  <line x1="35" y1="335" x2="205" y2="335" />
-                </g>
-
-                {/* Walls — building envelope */}
-                <g
-                  ref={(el) => {
-                    groupRefs.current[2] = el;
-                  }}
-                  className={`${MUTED} ${BUILT} transition-colors duration-500`}
-                  fill="none"
-                  strokeWidth="3"
-                >
-                  <rect x="30" y="200" width="180" height="400" />
-                </g>
-
-                {/* Surfaces — openings */}
-                <g
-                  ref={(el) => {
-                    groupRefs.current[3] = el;
-                  }}
-                  className={`${MUTED} ${BUILT} transition-colors duration-500`}
-                  fill="none"
-                  strokeWidth="2.5"
-                >
-                  <rect x="52" y="230" width="30" height="36" />
-                  <rect x="158" y="230" width="30" height="36" />
-                  <rect x="52" y="365" width="30" height="36" />
-                  <rect x="158" y="365" width="30" height="36" />
-                  <rect x="100" y="520" width="40" height="80" />
-                </g>
-
-                {/* Finishing — roof + chimney */}
-                <g
-                  ref={(el) => {
-                    groupRefs.current[4] = el;
-                  }}
-                  className={`${MUTED} ${BUILT} transition-colors duration-500`}
-                  fill="none"
-                  strokeWidth="3"
-                  strokeLinejoin="round"
-                >
-                  <path d="M 20 200 L 120 110 L 220 200" />
-                  <rect x="168" y="130" width="16" height="40" className={`${MUTED_FILL} ${BUILT_FILL}`} stroke="none" />
-                </g>
-              </svg>
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[58%_1fr] lg:gap-16">
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <div className="aspect-[6/5] overflow-hidden bg-[#F6F3EC]">
+              {webglOk ? (
+                <BuildingScene activeStage={effectiveStage} reducedMotion={reducedMotion} />
+              ) : (
+                <div className="flex h-full items-center p-10">
+                  <BuildingFallbackSVG activeStage={effectiveStage} />
+                </div>
+              )}
             </div>
           </div>
 
-          <ol className="flex flex-col gap-16">
-            {JOURNEY.map((item) => (
-              <li key={item.stage} data-stage className="flex gap-6">
-                <span className="mt-1.5 hidden h-3 w-3 shrink-0 rounded-full border-2 border-[#E7E1D4] lg:block" aria-hidden="true" />
-                <div>
-                  <div className="flex items-baseline gap-4">
-                    <span className="font-heading text-sm tabular-nums text-primary/40">{item.stage}</span>
-                    <h3 className="font-heading text-2xl tracking-tight text-[#01295B] md:text-3xl">{item.title}</h3>
-                  </div>
-                  <p className="mt-3 max-w-xl text-primary/75">{item.description}</p>
-                  <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
-                    {item.materials.map((material) => (
-                      <li key={material} className="text-sm uppercase tracking-[0.1em] text-primary/50">
-                        {material}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </li>
-            ))}
+          <ol className="flex flex-col gap-10 lg:gap-0">
+            {CONSTRUCTION_STAGES.map((item, index) => {
+              const isActive = effectiveStage === index;
+              return (
+                <li key={item.stage} data-stage className="flex gap-6 lg:min-h-[66vh] lg:items-center">
+                  <button
+                    type="button"
+                    onClick={() => selectStage(index)}
+                    aria-current={isActive ? 'true' : undefined}
+                    className="group flex gap-6 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F9AB10]"
+                  >
+                    <span
+                      className={`mt-1.5 hidden h-3 w-3 shrink-0 rounded-full border-2 transition-colors lg:block ${
+                        isActive ? 'border-[#F9AB10] bg-[#F9AB10]' : 'border-[#E7E1D4] group-hover:border-[#B5790B]'
+                      }`}
+                      aria-hidden="true"
+                    />
+                    <div>
+                      <div className="flex items-baseline gap-4">
+                        <span
+                          className={`font-heading text-sm tabular-nums transition-colors ${
+                            isActive ? 'text-[#F9AB10]' : 'text-primary/40'
+                          }`}
+                        >
+                          {item.stage}
+                        </span>
+                        <h3
+                          className={`font-heading text-2xl tracking-tight transition-colors md:text-3xl ${
+                            isActive ? 'text-[#01295B]' : 'text-[#01295B]/70 group-hover:text-[#01295B]'
+                          }`}
+                        >
+                          {item.title}
+                        </h3>
+                      </div>
+                      <p className="mt-3 max-w-xl text-primary/75">{item.description}</p>
+                      <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+                        {item.materials.map((material) => (
+                          <li key={material} className="text-sm uppercase tracking-[0.1em] text-primary/50">
+                            {material}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </button>
+                </li>
+              );
+            })}
           </ol>
         </div>
       </div>

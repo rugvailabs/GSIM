@@ -84,6 +84,7 @@ Recommended resolution/aspect ratio for all replacements: **16:9 or 4:3, ≥2000
 - [x] Cement brand logos — supplied (2026-12-18) and live in `site/public/brands/`; see the dedicated register above. Usage-rights confirmation for these trademarks is still the client's responsibility.
 - [ ] Real completed-project photography, once available, to replace the "illustrative imagery" framing on the Projects & Applications page.
 - [ ] A dedicated Contact-page photo or office exterior shot, if a photo header is preferred over the current solid-navy one.
+- [ ] **Construction Journey 3D visualization** (2026-12-18): currently a parametric Three.js/React Three Fiber scene built from primitive geometry (boxes) with procedurally-generated canvas textures — no external asset was sourced or needed, and none is required for this to work correctly. If higher visual fidelity is wanted later: a professionally modeled **GLB/glTF building** with named mesh groups per construction stage (foundation, structural-frame, floor-slabs, walls, interior-surfaces, finishing) would let the scene swap primitive boxes for real architectural geometry with minimal code change (see DESIGN.md "If real assets become available"). Photographed/rendered **material textures** (brick, concrete, paver, tile — seamless, tileable, ≥512px) could likewise replace the procedural canvas patterns in `site/src/components/sections/journey/textures.ts`. Neither is required; both are optional upgrades.
 
 ## Optimization
 

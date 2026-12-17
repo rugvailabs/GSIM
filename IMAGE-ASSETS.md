@@ -19,7 +19,8 @@ With only 10 source images spread across 7 pages (9 material categories, 5 indus
 
 | File | Native size | Subject | Used on |
 |---|---|---|---|
-| `logo-gsim.png` | 1536×1024, white card background | GSIM logo lockup with tagline | Global — header, footer |
+| `GSIMLOGO.png` | 1535×1024, transparent background | GSIM logo lockup with tagline (alpha-transparent) | Header/nav bar only |
+| `logo-gsim.png` | 1536×1024, white card background | GSIM logo lockup with tagline (opaque) | Footer (needs an opaque or light backing — its dark-navy lettering would be unreadable directly on the navy footer without one) |
 | `gsim7.png` | 1750×900 | Materials yard at golden hour: trucks, cement, bricks, forklift, crane | Home hero; Materials page CTA band; Projects page CTA band; Material Explorer/detail — "Blocks" |
 | `gsim-image4.png` | 1690×950 | Staff reviewing plans at a materials yard | Home + About editorial intro; Material Explorer/detail — "Gypsum Plaster"; Projects gallery — "Villas" |
 | `gsim-image3.png` | 1690×950 | Close-up: cement, brick, block, rebar, stone slabs, aggregate | Materials page masthead; Material Explorer/detail — "Cement"; Projects gallery — "Commercial" |
@@ -47,7 +48,7 @@ With only 10 source images spread across 7 pages (9 material categories, 5 indus
 Recommended resolution/aspect ratio for all replacements: **16:9 or 4:3, ≥2000px on the long edge**, so the same crops work across hero/masthead bands, 4:3 material panels, and square/portrait industry crops without layout changes.
 
 - [ ] Distinct photography per material category — most categories currently share a crop with another page's use of the same file.
-- [ ] A transparent-background or white-knockout version of `logo-gsim.png`, to allow a header that overlays photography (current logo has a solid white card background).
+- [x] A transparent-background version of the logo — supplied as `GSIMLOGO.png` (2026-12-18) and now used in the header. Still only a nav-bar-height lockup, not a true overlay-on-photography header (header background stays solid ivory).
 - [ ] Gypcrete / Gypsum Plaster specific product photography, once supply is confirmed.
 - [ ] Licensed cement brand logos (UltraTech, ACC, Ambuja, etc.) — the Cement Brands section reserves sized logo slots (`aspect-[3/2]` boxes) for these; currently shows brand names as text.
 - [ ] Real completed-project photography, once available, to replace the "illustrative imagery" framing on the Projects & Applications page.

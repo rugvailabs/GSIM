@@ -2,6 +2,7 @@ export type Material = {
   slug: string;
   name: string;
   description: string;
+  applications: string[];
   image: string;
   status?: 'pending-confirmation';
 };
@@ -11,54 +12,63 @@ export const MATERIALS: Material[] = [
     slug: 'cement',
     name: 'Cement',
     description: 'Bulk cement supply staged and dispatched for foundation through finishing work.',
+    applications: ['Foundations & footings', 'RCC structural work', 'Plastering & masonry'],
     image: '/images/gsim-image3.png',
   },
   {
     slug: 'bricks',
     name: 'Bricks',
     description: 'Structural clay bricks stocked at volume for walling and masonry.',
+    applications: ['Load-bearing walls', 'Partition walls', 'Boundary & compound walls'],
     image: '/images/gsim-image1.png',
   },
   {
     slug: 'blocks',
     name: 'Blocks',
     description: 'Concrete and AAC blocks for fast, consistent wall construction.',
-    image: '/images/gsim-image3.png',
+    applications: ['Fast-track wall construction', 'Partition walls', 'Compound walls'],
+    image: '/images/gsim7.png',
   },
   {
     slug: 'mixtures',
     name: 'Construction Mixtures',
     description: 'Aggregate, sand and ready mixtures sourced and delivered in bulk.',
-    image: '/images/gsim-image3.png',
+    applications: ['Ready-mix concrete', 'Plastering mixes', 'Sub-base & backfill'],
+    image: '/images/gsim-image2.png',
   },
   {
     slug: 'steel',
     name: 'Steel & TMT Bars',
     description: 'Reinforcement steel and TMT bars for structural integrity at scale.',
-    image: '/images/gsim-image1.png',
+    applications: ['RCC reinforcement', 'Columns & beams', 'Slab reinforcement'],
+    image: '/images/gsim-image5.png',
   },
   {
     slug: 'tiles',
     name: 'Tiles',
     description: 'Flooring and wall tiles across finishes, sourced for project-scale delivery.',
-    image: '/images/gsim-image3.png',
+    applications: ['Flooring finishes', 'Wall cladding', 'Bathroom & kitchen surfaces'],
+    image: '/images/GSIM-image.png',
   },
   {
     slug: 'flooring',
     name: 'Flooring',
     description: 'Flooring material solutions for residential and commercial finishing.',
-    image: '/images/gsim-image3.png',
+    applications: ['Residential flooring', 'Commercial flooring', 'Common-area finishes'],
+    image: '/images/gsim6.png',
   },
   {
     slug: 'pavers',
     name: 'Parking Pavers',
     description: 'Interlocking pavers for driveways, parking and outdoor hardscape.',
-    image: '/images/gsim-image3.png',
+    applications: ['Driveways', 'Parking areas', 'Pathways & podiums'],
+    image: '/images/gsim8.png',
   },
   {
     slug: 'gypsum-plaster',
     name: 'Gypsum Plaster',
     description: 'Gypcrete gypsum plaster, 25kg bags, smooth finish — supply availability pending confirmation.',
+    applications: ['Interior wall finishing', 'Ceiling finishing'],
     image: '/images/gsim-image4.png',
     status: 'pending-confirmation',
   },

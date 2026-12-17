@@ -20,7 +20,10 @@ const plexSans = IBM_Plex_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "GSIM Construction Materials",
+  title: {
+    default: "GSIM Construction Materials",
+    template: "%s | GSIM Construction Materials",
+  },
   description:
     "GSIM supplies bulk construction materials — cement, bricks, blocks, steel, TMT bars, tiles and pavers — for houses, villas, gated communities, apartments and commercial developments.",
 };

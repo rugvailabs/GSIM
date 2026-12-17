@@ -3,7 +3,7 @@
 import gsap from 'gsap';
 import {ScrollTrigger} from 'gsap/ScrollTrigger';
 import {type LenisRef, ReactLenis, useLenis} from 'lenis/react';
-import {useEffect, useRef, useState} from 'react';
+import {useEffect, useRef, useSyncExternalStore} from 'react';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -12,18 +12,26 @@ function ScrollTriggerSync() {
   return null;
 }
 
+function subscribeReducedMotion(callback: () => void) {
+  const query = window.matchMedia('(prefers-reduced-motion: reduce)');
+  query.addEventListener('change', callback);
+  return () => query.removeEventListener('change', callback);
+}
+function getReducedMotionSnapshot() {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+function getReducedMotionServerSnapshot() {
+  return false;
+}
+
 export function SmoothScrollProvider({children}: {children: React.ReactNode}) {
   const lenisRef = useRef<LenisRef>(null);
   // Reduced motion: skip the inertia layer entirely, keep native scroll.
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
-
-  useEffect(() => {
-    const query = window.matchMedia('(prefers-reduced-motion: reduce)');
-    setPrefersReducedMotion(query.matches);
-    const onChange = () => setPrefersReducedMotion(query.matches);
-    query.addEventListener('change', onChange);
-    return () => query.removeEventListener('change', onChange);
-  }, []);
+  const prefersReducedMotion = useSyncExternalStore(
+    subscribeReducedMotion,
+    getReducedMotionSnapshot,
+    getReducedMotionServerSnapshot,
+  );
 
   useEffect(() => {
     if (prefersReducedMotion) return;

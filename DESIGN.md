@@ -1,6 +1,26 @@
 # GSIM Design System
 
-Locked after the v2 homepage redesign (2026-12-18). Source of truth for theme tokens, business facts and motion rules. See also [IMAGE-ASSETS.md](./IMAGE-ASSETS.md) (photography register) and `site/src/lib/site-config.ts` (business info, consumed in code).
+Locked after the full 7-page site build (2026-12-18). Source of truth for theme tokens, business facts, site architecture and motion rules. See also [IMAGE-ASSETS.md](./IMAGE-ASSETS.md) (photography register) and `site/src/lib/site-config.ts` (business info, consumed in code).
+
+## Site architecture
+
+7 routes, all under `site/src/app/`: `/` (Home), `/about`, `/materials`, `/industries`, `/capabilities`, `/projects`, `/contact`. Every page shares the root layout's `SiteHeader`/`SiteFooter`/theme/`SmoothScrollProvider` (`site/src/app/layout.tsx`) and sets its own `export const metadata` (title via the root layout's `%s | GSIM Construction Materials` template, plus a page-specific description) — never hardcode the site name suffix per page.
+
+Each page has a **distinct composition** — reusing data and a few small shared primitives is fine, reusing a whole page layout is not:
+
+| Page | Signature composition | Shared pieces reused |
+|---|---|---|
+| Home | Cinematic masked hero, interactive material explorer, building-illustration journey, click-to-expand industries, horizontal project gallery | — |
+| About | Stat-row editorial intro, bordered 2×2 philosophy grid, compact industries thumbnail grid | `QuoteCtaBand` |
+| Materials | Sticky IntersectionObserver jump-nav, 9 full alternating-image detail sections, brand slots | `BrandsShowcase`, `QuoteCtaBand` |
+| Industries | Sticky crossfade image (desktop) driven by scroll position, scrolling text column | `QuoteCtaBand` |
+| Capabilities | Alternating full-width text rows (6 capabilities), then a 4-step process grid | `QuoteCtaBand` |
+| Projects | Filterable interactive gallery (client-side category filter), foundation-to-finishing data table | — |
+| Contact | Contact details + live Google Maps embed beside the full enquiry form | — |
+
+`QuoteCtaBand` (`site/src/components/sections/QuoteCtaBand.tsx`) is the one intentionally-shared closing section — a simple heading/body/image/CTA band, used on About, Materials, Industries, Capabilities and Projects with different copy and images each time. It is not a "page template," just a common footer-of-page element (same category of reuse as the site footer itself).
+
+`QUOTE_HREF` (`site/src/lib/nav.ts`) now points to `/contact` (previously `/#enquiry` before the Contact page existed) — every "Request a Quote" button site-wide lands on the dedicated form. The Home page additionally keeps its own inline `EnquirySection` as a lower-friction, same-page conversion point; it is not required reading before someone can submit a quote request.
 
 ## Brand
 
@@ -72,4 +92,8 @@ The signature interactive section (`ConstructionJourney.tsx`) is a custom line-a
 
 ## Enquiry delivery mechanism
 
-The Request a Quote form does **not** claim server-side delivery it doesn't have. On submit it (a) best-effort POSTs to `/api/enquiry` (validates + logs server-side only — no email provider wired), and (b) opens a `mailto:` link pre-filled to `SITE.email` with the enquiry as the body, which is the actual delivery path today (routes through the visitor's own mail client). The success state is phrased accordingly ("your email app should have opened... hit send to complete") rather than claiming the enquiry was received. Replace step (b) with a real transactional-email integration (Resend/SMTP) once credentials are available, and only then change the copy to claim delivery.
+Neither enquiry form (`EnquirySection` on Home, `ContactForm` on `/contact`) claims server-side delivery it doesn't have. On submit each (a) best-effort POSTs to `/api/enquiry` (validates + logs server-side only — no email provider wired), and (b) opens a `mailto:` link pre-filled to `SITE.email` with the enquiry as the body via `buildEnquiryMailto()` (`site/src/lib/enquiry.ts`, shared by both forms), which is the actual delivery path today (routes through the visitor's own mail client). Both the submit button's helper text ("Submitting opens your email app with this enquiry pre-filled — it does not send automatically") and the post-submit state ("your email app should have opened... hit send to complete") say this explicitly — never change this copy to imply automatic delivery until a real transactional-email integration (Resend/SMTP) is wired in `/api/enquiry`.
+
+The Contact page's form is the richer of the two (adds Project Type, Quantity Required and Delivery Location, built from `INDUSTRIES`/`MATERIALS` data) and supports a `?material=<slug>` query param (read via `useSearchParams`, wrapped in `<Suspense>` per Next's requirement) to preselect a material — every "Enquire About {material}" link from the Material Solutions page uses this. The Home page's form stays simpler by design (name/phone/email/material/message) as a low-friction same-page option.
+
+The Contact page's Google Maps embed (`mapsEmbedSrc()` in `site-config.ts`, a key-less `google.com/maps?...&output=embed` iframe) resolves the pin from the address **text**, not a verified coordinate — it is explicitly captioned as not independently pin-verified. Confirm the exact pin (or switch to a verified lat/lng) before relying on it for real directions.

@@ -10,5 +10,4 @@ export const NAV_ITEMS: NavItem[] = [
   {label: 'Contact', href: '/contact'},
 ];
 
-// Points at the homepage enquiry section until a standalone /contact page exists.
-export const QUOTE_HREF = '/#enquiry';
+export const QUOTE_HREF = '/contact';

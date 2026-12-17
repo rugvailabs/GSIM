@@ -141,7 +141,7 @@ export function ConstructionJourney() {
           </div>
 
           <ol className="flex flex-col gap-16">
-            {JOURNEY.map((item, index) => (
+            {JOURNEY.map((item) => (
               <li key={item.stage} data-stage className="flex gap-6">
                 <span className="mt-1.5 hidden h-3 w-3 shrink-0 rounded-full border-2 border-[#E7E1D4] lg:block" aria-hidden="true" />
                 <div>

@@ -5,28 +5,13 @@ import {Selector} from '@astryxdesign/core/Selector';
 import {TextArea} from '@astryxdesign/core/TextArea';
 import {TextInput} from '@astryxdesign/core/TextInput';
 import {useState} from 'react';
+import {buildEnquiryMailto, validateEnquiry} from '@/lib/enquiry';
 import {MATERIALS} from '@/lib/materials';
 import {mailHref, mapsHref, telHref, SITE} from '@/lib/site-config';
 
 const MATERIAL_OPTIONS = MATERIALS.map((m) => ({value: m.slug, label: m.name}));
 
 type Status = 'idle' | 'submitting' | 'handed-off';
-type FieldErrors = Partial<Record<'name' | 'phone' | 'email' | 'message', string>>;
-
-function buildMailto(data: {name: string; phone: string; email: string; material: string; message: string}) {
-  const subject = `Quote Request — ${data.name}`;
-  const materialLabel = MATERIALS.find((m) => m.slug === data.material)?.name;
-  const lines = [
-    `Name: ${data.name}`,
-    `Phone: ${data.phone}`,
-    `Email: ${data.email}`,
-    materialLabel ? `Material needed: ${materialLabel}` : null,
-    '',
-    'Project details:',
-    data.message,
-  ].filter((l): l is string => l !== null);
-  return `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
-}
 
 export function EnquirySection() {
   const [name, setName] = useState('');
@@ -35,26 +20,17 @@ export function EnquirySection() {
   const [material, setMaterial] = useState<string | null>(null);
   const [message, setMessage] = useState('');
   const [status, setStatus] = useState<Status>('idle');
-  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
-
-  function validate(): FieldErrors {
-    const errors: FieldErrors = {};
-    if (!name.trim()) errors.name = 'Required';
-    if (!phone.trim()) errors.phone = 'Required';
-    if (!email.trim()) errors.email = 'Required';
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) errors.email = 'Enter a valid email address';
-    if (!message.trim()) errors.message = 'Required';
-    return errors;
-  }
+  const [fieldErrors, setFieldErrors] = useState<ReturnType<typeof validateEnquiry>>({});
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    const errors = validate();
+    const materialLabel = MATERIALS.find((m) => m.slug === material)?.name;
+    const data = {name, phone, email, material: materialLabel, message};
+    const errors = validateEnquiry(data);
     setFieldErrors(errors);
     if (Object.keys(errors).length > 0) return;
 
     setStatus('submitting');
-    const payload = {name, phone, email, material: material ?? '', message};
 
     // Best-effort server log — not the delivery mechanism, so its outcome
     // never gates the success state below (see DESIGN.md: don't claim
@@ -62,16 +38,16 @@ export function EnquirySection() {
     fetch('/api/enquiry', {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify(payload),
+      body: JSON.stringify(data),
     }).catch(() => {});
 
     // Real delivery mechanism: hands the enquiry to the user's own email
     // client, addressed to GSIM. No backend email credentials required.
-    window.location.href = buildMailto(payload);
+    window.location.href = buildEnquiryMailto(data);
     setStatus('handed-off');
   }
 
-  const inputStatus = (field: keyof FieldErrors) =>
+  const inputStatus = (field: keyof ReturnType<typeof validateEnquiry>) =>
     fieldErrors[field] ? {type: 'error' as const, message: fieldErrors[field]} : undefined;
 
   return (
@@ -190,14 +166,19 @@ export function EnquirySection() {
               status={inputStatus('message')}
             />
 
-            <Button
-              type="submit"
-              variant="primary"
-              size="lg"
-              label={status === 'submitting' ? 'Opening your email app…' : 'Submit Enquiry'}
-              isLoading={status === 'submitting'}
-              width="100%"
-            />
+            <div>
+              <Button
+                type="submit"
+                variant="primary"
+                size="lg"
+                label={status === 'submitting' ? 'Opening your email app…' : 'Submit Enquiry'}
+                isLoading={status === 'submitting'}
+                width="100%"
+              />
+              <p className="mt-2 text-xs text-primary/50">
+                Submitting opens your email app with this enquiry pre-filled — it does not send automatically.
+              </p>
+            </div>
           </form>
         )}
       </div>

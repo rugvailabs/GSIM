@@ -1,0 +1,20 @@
+export const SITE = {
+  companyLegalName: 'GS Infra and Minerals',
+  brand: 'GSIM',
+  tagline: 'Premier Cement Supplier Nationwide',
+  contactPerson: 'G. Gopi',
+  phonePrimary: '+91 8125147799',
+  phoneSecondary: '+91 7569038693',
+  email: 'gsinfraandminerals@gmail.com',
+  address: {
+    line1: 'Gaddam Residency, Plot No. 595 & 596',
+    line2: 'Road No. 34, Sri Ayyappa Society',
+    line3: 'Madhapur, Hyderabad, Telangana, India',
+    full: 'Gaddam Residency, Plot No. 595 & 596, Road No. 34, Sri Ayyappa Society, Madhapur, Hyderabad, Telangana, India',
+  },
+} as const;
+
+export const telHref = (phone: string) => `tel:${phone.replace(/[^\d+]/g, '')}`;
+export const mailHref = (email: string) => `mailto:${email}`;
+export const mapsHref = (address: string) =>
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;

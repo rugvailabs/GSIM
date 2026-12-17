@@ -9,6 +9,13 @@ GSIM is a premium, bespoke, international agency-quality corporate website. Reus
 - **Creative design & initial frontend build**: Ponytail **lite** — build what's asked, note the smaller option, let the user pick. Use the design skills (frontend-design, design-taste-frontend, ui-ux-pro-max, dataviz, etc.) selectively per phase, not all at once.
 - **Backend development, bug fixing, final code review**: Ponytail **full/ultra** — minimum code, root-cause fixes, push back on unjustified scope.
 
+## Project references
+
+The Next.js app lives in `site/`. Before touching design or copy, read:
+- **[DESIGN.md](./DESIGN.md)** — locked palette/typography/theme-override rules, confirmed business facts, and the motion-safety rules learned from a real production bug (read this before writing any GSAP code).
+- **[IMAGE-ASSETS.md](./IMAGE-ASSETS.md)** — every image's usage, licensing status and known gaps. Update it whenever an image is added or reassigned.
+- `site/src/lib/site-config.ts` — single source of truth for company name, contact details and address. Never hardcode these elsewhere.
+
 <!-- ASTRYX:START -->
 Astryx v0.7.27 · 90+ components
 CLI: run every command as `npx @astryxdesign/cli@0.7.27 <cmd>` (shown below as `astryx ...`).

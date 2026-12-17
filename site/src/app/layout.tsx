@@ -7,6 +7,7 @@ import { themes, defaultThemeSlug, themeModes } from "../astryx-themes";
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { WhatsAppButton } from "@/components/WhatsAppButton";
 
 const archivo = Archivo({
   variable: "--font-archivo",
@@ -40,6 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <SiteHeader />
             <main className="flex-1">{children}</main>
             <SiteFooter />
+            <WhatsAppButton />
           </SmoothScrollProvider>
         </Theme>
       </body>

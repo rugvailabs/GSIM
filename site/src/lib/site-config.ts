@@ -12,6 +12,9 @@ export const SITE = {
     line3: 'Madhapur, Hyderabad, Telangana, India',
     full: 'Gaddam Residency, Plot No. 595 & 596, Road No. 34, Sri Ayyappa Society, Madhapur, Hyderabad, Telangana, India',
   },
+  // Confirmed WhatsApp-enabled number (2026-12-18) — do not swap to the
+  // secondary number without re-confirming it also has WhatsApp active.
+  whatsappNumber: '+91 8125147799',
 } as const;
 
 export const telHref = (phone: string) => `tel:${phone.replace(/[^\d+]/g, '')}`;
@@ -20,3 +23,5 @@ export const mapsHref = (address: string) =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
 export const mapsEmbedSrc = (address: string) =>
   `https://www.google.com/maps?q=${encodeURIComponent(address)}&output=embed`;
+export const whatsappHref = (message: string) =>
+  `https://wa.me/${SITE.whatsappNumber.replace(/[^\d]/g, '')}?text=${encodeURIComponent(message)}`;

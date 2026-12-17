@@ -1,4 +1,4 @@
-import {SITE} from '@/lib/site-config';
+import {whatsappHref, SITE} from '@/lib/site-config';
 
 export type EnquiryFields = {
   name: string;
@@ -11,9 +11,8 @@ export type EnquiryFields = {
   message: string;
 };
 
-export function buildEnquiryMailto(data: EnquiryFields) {
-  const subject = `Quote Request — ${data.name}`;
-  const lines = [
+function enquiryLines(data: EnquiryFields) {
+  return [
     `Name: ${data.name}`,
     `Phone: ${data.phone}`,
     `Email: ${data.email}`,
@@ -25,7 +24,16 @@ export function buildEnquiryMailto(data: EnquiryFields) {
     'Additional requirements:',
     data.message,
   ].filter((l): l is string => l !== null);
-  return `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+}
+
+export function buildEnquiryMailto(data: EnquiryFields) {
+  const subject = `Quote Request — ${data.name}`;
+  const body = enquiryLines(data).join('\n');
+  return `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+export function buildEnquiryWhatsapp(data: EnquiryFields) {
+  return whatsappHref(`Quote Request\n${enquiryLines(data).join('\n')}`);
 }
 
 export function validateEnquiry(data: Partial<EnquiryFields>) {

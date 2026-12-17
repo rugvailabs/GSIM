@@ -36,7 +36,7 @@ Each page has a **distinct composition** — reusing data and a few small shared
 | Email | gsinfraandminerals@gmail.com |
 | Address | Gaddam Residency, Plot No. 595 & 596, Road No. 34, Sri Ayyappa Society, Madhapur, Hyderabad, Telangana, India |
 
-WhatsApp enquiry button: **not implemented** — availability on the business number was not confirmed. Add it (and wire `wa.me` links) once confirmed.
+WhatsApp: **confirmed** (2026-12-18) on the primary number, `+91 8125147799` — stored as `SITE.whatsappNumber` in `site-config.ts`. Do not point WhatsApp links at the secondary number without re-confirming it also has WhatsApp active.
 
 These values are centralized in `site/src/lib/site-config.ts` (`SITE` object) — update there, not per-page, and every reference (header, footer, enquiry section) updates automatically.
 
@@ -97,3 +97,9 @@ Neither enquiry form (`EnquirySection` on Home, `ContactForm` on `/contact`) cla
 The Contact page's form is the richer of the two (adds Project Type, Quantity Required and Delivery Location, built from `INDUSTRIES`/`MATERIALS` data) and supports a `?material=<slug>` query param (read via `useSearchParams`, wrapped in `<Suspense>` per Next's requirement) to preselect a material — every "Enquire About {material}" link from the Material Solutions page uses this. The Home page's form stays simpler by design (name/phone/email/material/message) as a low-friction same-page option.
 
 The Contact page's Google Maps embed (`mapsEmbedSrc()` in `site-config.ts`, a key-less `google.com/maps?...&output=embed` iframe) resolves the pin from the address **text**, not a verified coordinate — it is explicitly captioned as not independently pin-verified. Confirm the exact pin (or switch to a verified lat/lng) before relying on it for real directions.
+
+## WhatsApp integration
+
+Site-wide floating button (`site/src/components/WhatsAppButton.tsx`, mounted once in the root layout) — a pill in WhatsApp's own brand green (`#25D366`), bottom-right, fixed, that expands on hover to reveal a "Chat on WhatsApp" label and collapses back to an icon-only circle. This is a **deliberate, documented exception** to the navy/amber-only palette rule and the sharp-corner `Button` theme: WhatsApp's green + rounded-pill shape is the universally recognized affordance for this specific action, and fighting that recognizability for brand purity would hurt usability more than it helps the brand. It is hand-built (not Astryx's `Button`) because it needs the hover-expand width animation and fixed positioning Astryx's `Button` doesn't support. Entrance animation follows the same safety rules as the Hero (gated behind `prefers-reduced-motion`, with a hard timeout fallback that force-clears any stalled GSAP state) — confirmed visible immediately under reduced motion.
+
+`whatsappHref(message)` (`site-config.ts`) builds a `wa.me` deep link with a pre-filled message; `buildEnquiryWhatsapp(data)` (`site/src/lib/enquiry.ts`, sharing line-building logic with `buildEnquiryMailto`) builds one from a full enquiry payload. Both enquiry forms (Home's `EnquirySection`, `/contact`'s `ContactForm`) offer WhatsApp as an explicit alternative on their post-submit screen — "Or send it on WhatsApp instead →" — pre-filled with everything the visitor just typed, alongside the existing mailto handoff. WhatsApp links also appear in the footer and on the Contact page's contact-details list, consistent with phone/email.

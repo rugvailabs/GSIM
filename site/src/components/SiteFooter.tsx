@@ -4,7 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import {CurrentYear} from '@/components/CurrentYear';
 import {NAV_ITEMS} from '@/lib/nav';
-import {mailHref, mapsHref, telHref, SITE} from '@/lib/site-config';
+import {mailHref, mapsHref, telHref, whatsappHref, SITE} from '@/lib/site-config';
 
 export function SiteFooter() {
   return (
@@ -45,6 +45,19 @@ export function SiteFooter() {
                   <span className="text-white/40"> · </span>
                   <a href={telHref(SITE.phoneSecondary)} className="text-white/90 hover:text-[#F9AB10]">
                     {SITE.phoneSecondary}
+                  </a>
+                </dd>
+              </div>
+              <div>
+                <dt className="text-xs uppercase tracking-[0.15em] text-white/40">WhatsApp</dt>
+                <dd className="mt-1">
+                  <a
+                    href={whatsappHref("Hi GSIM, I'd like to enquire about bulk construction materials.")}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-white/90 hover:text-[#F9AB10]"
+                  >
+                    Chat on WhatsApp
                   </a>
                 </dd>
               </div>

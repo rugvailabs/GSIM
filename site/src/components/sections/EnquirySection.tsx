@@ -5,9 +5,9 @@ import {Selector} from '@astryxdesign/core/Selector';
 import {TextArea} from '@astryxdesign/core/TextArea';
 import {TextInput} from '@astryxdesign/core/TextInput';
 import {useState} from 'react';
-import {buildEnquiryMailto, validateEnquiry} from '@/lib/enquiry';
+import {buildEnquiryMailto, buildEnquiryWhatsapp, validateEnquiry, type EnquiryFields} from '@/lib/enquiry';
 import {MATERIALS} from '@/lib/materials';
-import {mailHref, mapsHref, telHref, SITE} from '@/lib/site-config';
+import {mailHref, mapsHref, telHref, whatsappHref, SITE} from '@/lib/site-config';
 
 const MATERIAL_OPTIONS = MATERIALS.map((m) => ({value: m.slug, label: m.name}));
 
@@ -21,6 +21,7 @@ export function EnquirySection() {
   const [message, setMessage] = useState('');
   const [status, setStatus] = useState<Status>('idle');
   const [fieldErrors, setFieldErrors] = useState<ReturnType<typeof validateEnquiry>>({});
+  const [submitted, setSubmitted] = useState<EnquiryFields | null>(null);
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -44,6 +45,7 @@ export function EnquirySection() {
     // Real delivery mechanism: hands the enquiry to the user's own email
     // client, addressed to GSIM. No backend email credentials required.
     window.location.href = buildEnquiryMailto(data);
+    setSubmitted(data);
     setStatus('handed-off');
   }
 
@@ -77,6 +79,19 @@ export function EnquirySection() {
               </dd>
             </div>
             <div className="flex gap-3">
+              <dt className="w-24 shrink-0 text-primary/50">WhatsApp</dt>
+              <dd>
+                <a
+                  href={whatsappHref("Hi GSIM, I'd like to enquire about bulk construction materials.")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#01295B] hover:underline"
+                >
+                  Chat on WhatsApp
+                </a>
+              </dd>
+            </div>
+            <div className="flex gap-3">
               <dt className="w-24 shrink-0 text-primary/50">Email</dt>
               <dd>
                 <a href={mailHref(SITE.email)} className="text-[#01295B] hover:underline">
@@ -100,7 +115,7 @@ export function EnquirySection() {
           </dl>
         </div>
 
-        {status === 'handed-off' ? (
+        {status === 'handed-off' && submitted ? (
           <div className="flex flex-col items-start justify-center border border-border p-10">
             <p className="font-heading text-2xl text-[#01295B]">Almost done.</p>
             <p className="mt-3 text-primary/75">
@@ -111,6 +126,14 @@ export function EnquirySection() {
               </a>{' '}
               or email us directly.
             </p>
+            <a
+              href={buildEnquiryWhatsapp(submitted)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-5 inline-flex items-center gap-2 border border-[#25D366] px-5 py-2.5 text-sm font-semibold uppercase tracking-[0.06em] text-[#128C7E] hover:bg-[#25D366]/10"
+            >
+              Or send it on WhatsApp instead →
+            </a>
           </div>
         ) : (
           <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">

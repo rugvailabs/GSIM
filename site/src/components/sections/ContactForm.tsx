@@ -6,7 +6,7 @@ import {TextArea} from '@astryxdesign/core/TextArea';
 import {TextInput} from '@astryxdesign/core/TextInput';
 import {useSearchParams} from 'next/navigation';
 import {useState} from 'react';
-import {buildEnquiryMailto} from '@/lib/enquiry';
+import {buildEnquiryMailto, buildEnquiryWhatsapp, type EnquiryFields} from '@/lib/enquiry';
 import {INDUSTRIES} from '@/lib/industries';
 import {MATERIALS} from '@/lib/materials';
 import {telHref, SITE} from '@/lib/site-config';
@@ -35,6 +35,7 @@ export function ContactForm() {
   const [message, setMessage] = useState('');
   const [status, setStatus] = useState<Status>('idle');
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
+  const [submitted, setSubmitted] = useState<EnquiryFields | null>(null);
 
   function validate(): FieldErrors {
     const errors: FieldErrors = {};
@@ -74,12 +75,13 @@ export function ContactForm() {
     }).catch(() => {});
 
     window.location.href = buildEnquiryMailto(data);
+    setSubmitted(data);
     setStatus('handed-off');
   }
 
   const inputStatus = (field: Field) => (fieldErrors[field] ? {type: 'error' as const, message: fieldErrors[field]} : undefined);
 
-  if (status === 'handed-off') {
+  if (status === 'handed-off' && submitted) {
     return (
       <div className="flex flex-col items-start justify-center border border-border p-10">
         <p className="font-heading text-2xl text-[#01295B]">Almost done.</p>
@@ -91,6 +93,14 @@ export function ContactForm() {
           </a>{' '}
           or email us directly.
         </p>
+        <a
+          href={buildEnquiryWhatsapp(submitted)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-5 inline-flex items-center gap-2 border border-[#25D366] px-5 py-2.5 text-sm font-semibold uppercase tracking-[0.06em] text-[#128C7E] hover:bg-[#25D366]/10"
+        >
+          Or send it on WhatsApp instead →
+        </a>
       </div>
     );
   }

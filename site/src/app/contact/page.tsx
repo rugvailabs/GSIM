@@ -1,7 +1,7 @@
 import type {Metadata} from 'next';
 import {Suspense} from 'react';
 import {ContactForm} from '@/components/sections/ContactForm';
-import {mailHref, mapsEmbedSrc, mapsHref, telHref, SITE} from '@/lib/site-config';
+import {mailHref, mapsEmbedSrc, mapsHref, telHref, whatsappHref, SITE} from '@/lib/site-config';
 
 export const metadata: Metadata = {
   title: 'Contact & Request a Quote',
@@ -38,6 +38,19 @@ export default function ContactPage() {
                   <span className="text-primary/40"> · </span>
                   <a href={telHref(SITE.phoneSecondary)} className="text-[#01295B] hover:underline">
                     {SITE.phoneSecondary}
+                  </a>
+                </dd>
+              </div>
+              <div>
+                <dt className="text-xs uppercase tracking-[0.15em] text-primary/50">WhatsApp</dt>
+                <dd className="mt-1">
+                  <a
+                    href={whatsappHref("Hi GSIM, I'd like to enquire about bulk construction materials.")}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#01295B] hover:underline"
+                  >
+                    Chat on WhatsApp
                   </a>
                 </dd>
               </div>

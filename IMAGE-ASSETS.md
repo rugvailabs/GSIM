@@ -31,6 +31,37 @@ With only 10 source images spread across 7 pages (9 material categories, 5 indus
 | `gsim-image5.png` | 1750×900 | Villas + mid-rise construction, crane, trucks | Projects page masthead; Home + Industries + About — "Apartments"; Material Explorer/detail — "Steel & TMT Bars"; Projects gallery — "Apartments" |
 | `gsim-image2.png` | 1690×950 | Villas, apartment towers, glass commercial building under construction | About + Capabilities CTA bands; Home + Industries + About — "Commercial Developments"; Material Explorer/detail — "Construction Mixtures"; Projects gallery — "Commercial" |
 
+## Asset register — cement brand logos
+
+Supplied directly by the client (2026-12-18) in `site/public/brands/`, used on the Cement Brands We Supply section (`BrandsShowcase.tsx`, appears on Home and the Materials page). Each sits on its own white card regardless of source background — see DESIGN.md "Cement brands" for why.
+
+| Brand | File | Background |
+|---|---|---|
+| UltraTech Cement | `ultratech-cement-logo.png` | Transparent |
+| Bharathi Cement | `bharathi-logo.png` | Transparent |
+| ACC | `ACC-Footer-1.webp` (renamed from `ACC-Footer 1.webp` — spaces in filenames break URL paths) | Transparent |
+| Ambuja Cement | `Ambuja.jpg` | Opaque white |
+| Sagar Cement | `Sagar.jpg` | Opaque white |
+| Maha Cement | `maha-cement-logo-white2021-1.png` | Transparent (red/black ink, despite the filename) |
+| Chettinad Cement | `Chettinad-footer-logo-1.png` | Transparent |
+| Shree Cement | `Shree.jpg` | Opaque white |
+| Nagarjuna Cement | `Nagarjuna.jpg` | Opaque white |
+| KCP Cement | `kcp-logo.png` | Transparent |
+| Ramco Cement | `RAMCO.jpg` | Opaque brand-orange (shows as a small colour patch on its white card — a property of the source file, not fixable without re-exporting the asset) |
+| Parasakti Cement | `parasakthi-logo-small.jpg` | Opaque brand-orange (same caveat as Ramco) |
+
+**Licensing note:** these are real third-party trademarks. Usage-rights confirmation is the client's responsibility; this build has not independently verified permission to display them.
+
+## Asset register — unused, awaiting direction
+
+Supplied (2026-12-18) in `site/public/images/` but not wired into any page yet:
+
+| File | Subject |
+|---|---|
+| `GSIM-hero.jpg` | Construction site at golden hour — steel-frame building, truck loaded with beams and bricks |
+| `GSIM-apt.jpg` | Luxury apartment complex with pool and landscaped gardens |
+| `GSIM-reg.jpg` | Modern luxury villa, dusk |
+
 ## Asset register — by page
 
 | Page | Masthead/hero image | Notes |
@@ -50,7 +81,7 @@ Recommended resolution/aspect ratio for all replacements: **16:9 or 4:3, ≥2000
 - [ ] Distinct photography per material category — most categories currently share a crop with another page's use of the same file.
 - [x] A transparent-background version of the logo — supplied as `GSIMLOGO.png` (2026-12-18) and now used in the header. Still only a nav-bar-height lockup, not a true overlay-on-photography header (header background stays solid ivory).
 - [ ] Gypcrete / Gypsum Plaster specific product photography, once supply is confirmed.
-- [ ] Licensed cement brand logos (UltraTech, ACC, Ambuja, etc.) — the Cement Brands section reserves sized logo slots (`aspect-[3/2]` boxes) for these; currently shows brand names as text.
+- [x] Cement brand logos — supplied (2026-12-18) and live in `site/public/brands/`; see the dedicated register above. Usage-rights confirmation for these trademarks is still the client's responsibility.
 - [ ] Real completed-project photography, once available, to replace the "illustrative imagery" framing on the Projects & Applications page.
 - [ ] A dedicated Contact-page photo or office exterior shot, if a photo header is preferred over the current solid-navy one.
 

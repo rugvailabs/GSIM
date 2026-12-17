@@ -74,17 +74,22 @@ export const MATERIALS: Material[] = [
   },
 ];
 
-export const CEMENT_BRANDS = [
-  'UltraTech Cement',
-  'Bharathi Cement',
-  'ACC',
-  'Ambuja Cement',
-  'Sagar Cement',
-  'Maha Cement',
-  'Chettinad Cement',
-  'Shree Cement',
-  'Nagarjuna Cement',
-  'KCP Cement',
-  'Ramco Cement',
-  'Parasakti Cement',
+export type CementBrand = {
+  name: string;
+  logo: string;
+};
+
+export const CEMENT_BRANDS: CementBrand[] = [
+  {name: 'UltraTech Cement', logo: '/brands/ultratech-cement-logo.png'},
+  {name: 'Bharathi Cement', logo: '/brands/bharathi-logo.png'},
+  {name: 'ACC', logo: '/brands/ACC-Footer-1.webp'},
+  {name: 'Ambuja Cement', logo: '/brands/Ambuja.jpg'},
+  {name: 'Sagar Cement', logo: '/brands/Sagar.jpg'},
+  {name: 'Maha Cement', logo: '/brands/maha-cement-logo-white2021-1.png'},
+  {name: 'Chettinad Cement', logo: '/brands/Chettinad-footer-logo-1.png'},
+  {name: 'Shree Cement', logo: '/brands/Shree.jpg'},
+  {name: 'Nagarjuna Cement', logo: '/brands/Nagarjuna.jpg'},
+  {name: 'KCP Cement', logo: '/brands/kcp-logo.png'},
+  {name: 'Ramco Cement', logo: '/brands/RAMCO.jpg'},
+  {name: 'Parasakti Cement', logo: '/brands/parasakthi-logo-small.jpg'},
 ];

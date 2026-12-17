@@ -80,7 +80,7 @@ See [IMAGE-ASSETS.md](./IMAGE-ASSETS.md) for the full register, licensing status
 
 ## Cement brands
 
-Shown as a typographic list (`site/src/lib/materials.ts` → `CEMENT_BRANDS`), not logo images — avoids using unlicensed brand marks before permissions are confirmed. Explicit disclaimer on-page: listing does not imply exclusive dealership or partnership. Revisit as a logo-based showcase only once brand usage permissions are confirmed (tracked in IMAGE-ASSETS.md).
+Shown as real logo marks (`site/src/lib/materials.ts` → `CEMENT_BRANDS`, each with a `logo` path into `site/public/brands/`), supplied directly by the client (2026-12-18) — replacing the earlier typographic-only placeholder. Each logo sits on its own white card (`BrandsShowcase.tsx`) regardless of the source file's own background, since the 12 supplied files are a mix of transparent, opaque-white and opaque-brand-colour backgrounds — a uniform white backing is the only treatment that reads cleanly for all of them on the section's navy background. Explicit disclaimer stays on-page: display does not imply exclusive dealership, authorized distribution or partnership. Usage-rights confirmation for third-party trademarks is the client's own responsibility, not something this build independently verified.
 
 ## Gypsum Plaster
 

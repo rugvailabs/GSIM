@@ -3,24 +3,16 @@
 import {useGSAP} from '@gsap/react';
 import gsap from 'gsap';
 import {ScrollTrigger} from 'gsap/ScrollTrigger';
-import dynamic from 'next/dynamic';
+import Image from 'next/image';
 import {useRef, useState} from 'react';
-import {BuildingFallbackSVG} from '@/components/sections/journey/BuildingFallbackSVG';
 import {CONSTRUCTION_STAGES} from '@/lib/journey';
 import {usePrefersReducedMotion} from '@/lib/usePrefersReducedMotion';
-import {useWebglSupport} from '@/lib/useWebglSupport';
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
-
-const BuildingScene = dynamic(() => import('./journey/BuildingScene').then((m) => m.BuildingScene), {
-  ssr: false,
-  loading: () => null,
-});
 
 export function ConstructionJourney() {
   const container = useRef<HTMLDivElement>(null);
   const [activeStage, setActiveStage] = useState(0);
-  const webglOk = useWebglSupport();
   const reducedMotion = usePrefersReducedMotion();
   // Under reduced motion, show the completed building rather than driving
   // activeStage from scroll — see DESIGN.md's static-fallback rule.
@@ -62,15 +54,53 @@ export function ConstructionJourney() {
 
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[58%_1fr] lg:gap-16">
           <div className="lg:sticky lg:top-28 lg:self-start">
-            <div className="aspect-[6/5] overflow-hidden bg-[#F6F3EC]">
-              {webglOk ? (
-                <BuildingScene activeStage={effectiveStage} reducedMotion={reducedMotion} />
-              ) : (
-                <div className="flex h-full items-center p-10">
-                  <BuildingFallbackSVG activeStage={effectiveStage} />
-                </div>
-              )}
+            <div className="relative aspect-[6/5] overflow-hidden bg-[#F6F3EC]">
+              {CONSTRUCTION_STAGES.map((item, index) => (
+                <Image
+                  key={item.stage}
+                  src={item.image ?? ''}
+                  alt={`${item.title} stage of the villa build`}
+                  fill
+                  sizes="(min-width: 1024px) 58vw, 100vw"
+                  priority={index === 0}
+                  loading={index === 0 ? undefined : 'eager'}
+                  className={`object-contain transition-opacity duration-700 ease-out ${
+                    effectiveStage === index ? 'opacity-100' : 'opacity-0'
+                  }`}
+                />
+              ))}
             </div>
+
+            <ol className="mt-6 flex items-center justify-between gap-2">
+              {CONSTRUCTION_STAGES.map((item, index) => {
+                const isActive = effectiveStage === index;
+                return (
+                  <li key={item.stage} className="flex-1">
+                    <button
+                      type="button"
+                      onClick={() => selectStage(index)}
+                      aria-current={isActive ? 'true' : undefined}
+                      aria-label={`Go to stage ${item.stage}: ${item.title}`}
+                      className="group flex w-full flex-col items-center gap-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F9AB10]"
+                    >
+                      <span
+                        className={`h-1 w-full rounded-full transition-colors ${
+                          isActive ? 'bg-[#F9AB10]' : 'bg-[#E7E1D4] group-hover:bg-[#B5790B]/60'
+                        }`}
+                        aria-hidden="true"
+                      />
+                      <span
+                        className={`font-heading text-xs tabular-nums transition-colors ${
+                          isActive ? 'text-[#01295B]' : 'text-primary/40'
+                        }`}
+                      >
+                        {item.stage}
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
           </div>
 
           <ol className="flex flex-col gap-10 lg:gap-0">

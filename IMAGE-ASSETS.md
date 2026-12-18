@@ -52,6 +52,21 @@ Supplied directly by the client (2026-12-18), used on the Cement Brands We Suppl
 
 **Licensing note:** these are real third-party trademarks. Usage-rights confirmation is the client's responsibility; this build has not independently verified permission to display them.
 
+## Asset register — Construction Journey renders (`public/construction-journey/`)
+
+Used only by the Construction Journey section on Home (`ConstructionJourney.tsx`), driven by the `image` field on each `CONSTRUCTION_STAGES` entry in `src/lib/journey.ts`.
+
+| Stage | File | Status |
+|---|---|---|
+| 01 Foundation | `01-foundation.webp` | **Temporary** — schematic placeholder |
+| 02 Structural Framework | `02-structural-framework.webp` | **Temporary** — schematic placeholder |
+| 03 Floor Slabs | `03-floor-slabs.webp` | **Temporary** — schematic placeholder |
+| 04 Walls & Building Envelope | `04-walls-envelope.webp` | **Temporary** — schematic placeholder |
+| 05 Interior Surfaces | `05-interior-surfaces.webp` | **Temporary** — schematic placeholder |
+| 06 Final Finishing | `06-final-finishing.webp` | **Temporary** — schematic placeholder |
+
+**Status note:** the client intended to supply six photorealistic architectural renders at these exact filenames, but the files actually present at that path were corrupted — each was a generic "image unavailable" placeholder icon (SVG content) saved with a `.webp` extension, not real image data. Six flat, clearly-labeled schematic placeholders (navy/amber/terracotta villa diagrams, each captioned "TEMPORARY PLACEHOLDER — architectural render pending") were generated at the same six paths so the component could be built and tested honestly. **Required spec for the real replacements** (per the client's brief): six photorealistic renders of the *same* modern two-storey villa, with identical camera perspective, building dimensions, lighting, composition and background across all six — showing, in order, (1) foundations, (2) columns/beams/structural frame, (3) floor slabs, (4) brick walls and window openings, (5) interior surfaces, (6) a fully finished, professionally designed completed villa. Dropping the six final files in at these same paths requires no code changes.
+
 ## Asset register — general photography (`public/images/`)
 
 | File | Native size | Subject | Used on |
@@ -101,7 +116,7 @@ Recommended resolution/aspect ratio for all replacements: **16:9 or 4:3, ≥2000
 - [x] Distinct photography per material category — 7 of 9 now covered via `public/materials/` (2026-12-18); Flooring and Parking Pavers remain outstanding (see above).
 - [ ] Real completed-project photography, once available, to replace the "illustrative imagery" framing on the Projects & Applications page.
 - [ ] A dedicated Contact-page photo or office exterior shot, if a photo header is preferred over the current solid-navy one.
-- [ ] **Construction Journey 3D visualization** (2026-12-18): currently a parametric Three.js/React Three Fiber scene built from primitive geometry (boxes) with procedurally-generated canvas textures — no external asset was sourced or needed, and none is required for this to work correctly. If higher visual fidelity is wanted later: a professionally modeled **GLB/glTF building** with named mesh groups per construction stage (foundation, structural-frame, floor-slabs, walls, interior-surfaces, finishing) would let the scene swap primitive boxes for real architectural geometry with minimal code change (see DESIGN.md "If real assets become available"). Photographed/rendered **material textures** (brick, concrete, paver, tile — seamless, tileable, ≥512px) could likewise replace the procedural canvas patterns in `site/src/components/sections/journey/textures.ts`. Neither is required; both are optional upgrades.
+- [ ] **Construction Journey photorealistic villa renders** (2026-12-18, supersedes the earlier 3D-visualization entry): the 3D scene was rejected and replaced with an image-crossfade section (see DESIGN.md "Construction Journey — image scrollytelling (v3)"). Six photorealistic renders of one modern two-storey villa are needed at `public/construction-journey/01-foundation.webp` through `06-final-finishing.webp` — same camera, dimensions, lighting, composition and background across all six, showing foundation → structural frame → floor slabs → walls/openings → interior surfaces → a fully finished villa. Currently filled with clearly-labeled temporary schematic placeholders (see the dedicated register above); this is a blocking gap, not optional.
 
 ## Optimization
 

@@ -73,6 +73,21 @@ GSAP + `@gsap/react`'s `useGSAP` + ScrollTrigger + Lenis (`autoRaf:false`, drive
 - Every entrance animation gets a hard `setTimeout` safety net (~2.5s) that force-clears GSAP-applied inline styles (`gsap.set(targets, {clearProps:'all'})`) regardless of whether the tween fired, errored, or stalled.
 - All entrance/scroll animation is gated behind `gsap.matchMedia('(prefers-reduced-motion: no-preference)')` — under reduced motion, content renders at its final state with no animation, not hidden-then-revealed.
 - Prefer scroll-synced effects that only touch *decorative* elements (the Construction Journey's line-draw, node activation) over pin+hijack patterns on primary content. The one pinned horizontal-scroll attempt (Project Applications gallery) was found to render broken in a flattened full-page capture and was replaced with a native `overflow-x-auto` + `scroll-snap` gallery — same visual effect, zero JS-dependency for visibility, and it still gets a subtle non-pinned fade-in per card.
+- **A mount effect that both reads and writes the same persistent flag (sessionStorage/localStorage) is not safe to gate on a fresh read inside that same effect.** React Strict Mode's dev-only mount→cleanup→remount cycle will run the effect twice; if the first pass writes the flag, the second pass's own read sees its *own* first pass's write and skips — in production this never shows up (Strict Mode's double-invoke is dev-only), but in dev the real, final run simply never does anything. Fix: capture the decision once via `useState(() => readTheFlag())` (a lazy initializer — a plain read, safe to call twice) *before* the effect ever runs, and gate on that captured value instead of re-reading inside the effect. This bit both halves of the intro-overlay/Hero handshake below until fixed.
+
+## Cinematic opening sequence (2026-12-18)
+
+A one-time, 2.5-second branded intro (`site/src/components/IntroOverlay.tsx`) plays before the homepage Hero on a visitor's first load in a browser tab, then hands off into the Hero's own entrance animation.
+
+**Sequence:** full-screen navy (`#01295B`) → seven SVG `<line>` elements (a minimal crane + two-storey building frame, stroke-dashoffset "draw-on") → the real GSIM mark (`gsim-favicon.png`, not the navy-on-transparent header logo — that would be invisible on a navy background) reveals via a `clip-path` wipe → `SITE.companyLegalName` / `SITE.tagline` fade up → a brief hold → two 50%-width navy panels slide apart (`xPercent: ∓100`) like gates opening, revealing the Hero underneath. Total GSAP timeline: lines 0–0.65s, logo wipe 0.45–0.95s, text 1.0–1.5s, hold to 1.85s, curtain 1.9–2.5s.
+
+**Plays once per tab, never on internal navigation:** gated by a `sessionStorage` flag (`site/src/lib/introSignal.ts`), set the moment a real play-through starts. Since `IntroOverlay` only renders on `/` (mounted in `app/page.tsx`, not the root layout — the brief ties it specifically to "the homepage hero"), revisiting Home later via client-side nav sees the flag already set and renders nothing.
+
+**Hero hand-off, decoupled via sessionStorage + a window event, not props:** `page.tsx` is a server component, so `IntroOverlay` and `Hero` coordinate through `introSignal.ts`'s `dispatchIntroDone()`/`onIntroDone()` instead of lifted state. The intro dispatches at **t=1.9s — when the curtain starts opening, not when it finishes** — so Hero's own entrance tween plays *during* the curtain rather than after a dead gap, which is what makes the hand-off read as one continuous motion instead of two sequential ones. Hero's own safety-net timer is armed when its timeline actually starts (not at Hero's mount), via `contextSafe()` (`useGSAP`'s mechanism for animations created outside the effect's synchronous pass, e.g. in an event callback — without it they're invisible to `useGSAP`'s auto-cleanup on unmount/route change).
+
+**Fail-safe by construction, not by convention:** the overlay's root is `opacity-0 pointer-events-none` in its static JSX — nothing in the markup itself is ever hidden. Only a running effect makes it visible at all, so if GSAP fails to load or throws, the overlay simply never appears and the Hero (which defaults to fully visible, per the existing hard rule above) is immediately usable. Hero also has its own defensive fallback: if `onIntroDone` never fires (e.g. `IntroOverlay` failed to mount), a 2.5s timer starts Hero's entrance anyway.
+
+**Reduced motion:** `IntroOverlay` checks `usePrefersReducedMotion()` and skips entirely (dispatches the done-event immediately, renders nothing) rather than showing a motion-free static version of the splash — a logo/line-art sequence is inherently decorative motion, so the correct reduced-motion behavior is skipping straight to content, matching how `ConstructionJourney` and the cinematic image system treat reduced motion elsewhere in this file.
 
 ## Cinematic image motion system (2026-12-18)
 
@@ -99,7 +114,7 @@ Shown as real logo marks (`site/src/lib/materials.ts` → `CEMENT_BRANDS`, each 
 
 ## Gypsum Plaster
 
-Included in the Material Explorer (`materials.ts`, slug `gypsum-plaster`) flagged `status: 'pending-confirmation'`, rendered with a visible "Pending confirmation" tag. Only the facts provided are used (Gypcrete brand, 25kg bags, smooth finish) — no invented specs, certifications or pricing.
+Included in the Material Explorer (`materials.ts`, slug `gypsum-plaster`) with `status: 'pending-confirmation'` still set on the data. The client asked (2026-12-18) for the visible "Pending confirmation" tag removed from Home's Material Solutions section (`MaterialExplorer.tsx`) — it no longer renders there, though `MaterialDetail.tsx` on the `/materials` page still shows it, since that wasn't part of the request. Only the facts provided are used (Gypcrete brand, 25kg bags, smooth finish) — no invented specs, certifications or pricing.
 
 ## Construction Journey — image scrollytelling (v3, 2026-12-18)
 

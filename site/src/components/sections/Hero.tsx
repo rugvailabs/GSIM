@@ -6,8 +6,9 @@ import gsap from 'gsap';
 import {ScrollTrigger} from 'gsap/ScrollTrigger';
 import Image from 'next/image';
 import Link from 'next/link';
-import {useRef} from 'react';
+import {useRef, useState} from 'react';
 import {QUOTE_HREF} from '@/lib/nav';
+import {hasIntroPlayed, onIntroDone} from '@/lib/introSignal';
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -19,74 +20,104 @@ export function Hero() {
   const lineOneRef = useRef<HTMLSpanElement>(null);
   const lineTwoRef = useRef<HTMLSpanElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
+  // Captured once via the lazy initializer, before any mount effect (this
+  // component's or IntroOverlay's) has a chance to run — see the matching
+  // note in IntroOverlay.tsx. Reading sessionStorage fresh inside the effect
+  // instead would let this see IntroOverlay's own Strict Mode practice-mount
+  // mark the flag and skip waiting for the real intro-done event.
+  const [introAlreadyPlayed] = useState(() => hasIntroPlayed());
 
   useGSAP(
-    () => {
+    (_context, contextSafe) => {
       const targets = [kickerRef.current, lineOneRef.current, lineTwoRef.current, bodyRef.current].filter(
         (el): el is HTMLElement => Boolean(el),
       );
 
-      // Safety net: whatever happens to the tween below, content is guaranteed
-      // visible after 2.5s — a stalled ticker or thrown error must never leave
-      // the hero permanently blank.
-      const safety = window.setTimeout(() => {
-        gsap.set(targets, {clearProps: 'all'});
-        if (imageRef.current) gsap.set(imageRef.current, {clearProps: 'all'});
-        if (zoomRef.current) gsap.set(zoomRef.current, {clearProps: 'all'});
-      }, 2500);
+      let started = false;
 
-      try {
-        const mm = gsap.matchMedia();
+      // The intro overlay (when it plays) hands off partway through its own
+      // curtain-opening, so this may run well after this effect's initial
+      // synchronous pass — contextSafe() is what keeps it tracked by
+      // useGSAP's scope for cleanup on unmount/route navigation regardless.
+      const wrap = contextSafe ?? ((fn: () => void) => fn);
+      const startHeroTimeline = wrap(() => {
+        if (started) return;
+        started = true;
 
-        mm.add(
-          {
-            reduce: '(prefers-reduced-motion: reduce)',
-            motion: '(prefers-reduced-motion: no-preference)',
-          },
-          (context) => {
-            const {reduce} = (context.conditions as {reduce: boolean}) ?? {reduce: false};
-            if (reduce) {
-              gsap.set(targets, {clearProps: 'all'});
-              return;
-            }
+        // Safety net: whatever happens to the tween below, content is
+        // guaranteed visible after 2.5s — a stalled ticker or thrown error
+        // must never leave the hero permanently blank. Armed here (not at
+        // component mount) since the intro hand-off can delay the real
+        // start well past a fixed mount-relative timer.
+        const safety = window.setTimeout(() => {
+          gsap.set(targets, {clearProps: 'all'});
+          if (imageRef.current) gsap.set(imageRef.current, {clearProps: 'all'});
+          if (zoomRef.current) gsap.set(zoomRef.current, {clearProps: 'all'});
+        }, 2500);
 
-            const tl = gsap.timeline({delay: 0.15, onComplete: () => window.clearTimeout(safety)});
-            if (imageRef.current) {
-              tl.fromTo(
-                imageRef.current,
-                {clipPath: 'inset(0 0 100% 0)'},
-                {clipPath: 'inset(0 0 0% 0)', duration: 1.3, ease: 'power3.inOut'},
+        try {
+          const mm = gsap.matchMedia();
+
+          mm.add(
+            {
+              reduce: '(prefers-reduced-motion: reduce)',
+              motion: '(prefers-reduced-motion: no-preference)',
+            },
+            (context) => {
+              const {reduce} = (context.conditions as {reduce: boolean}) ?? {reduce: false};
+              if (reduce) {
+                window.clearTimeout(safety);
+                gsap.set(targets, {clearProps: 'all'});
+                return;
+              }
+
+              const tl = gsap.timeline({onComplete: () => window.clearTimeout(safety)});
+              if (imageRef.current) {
+                tl.fromTo(
+                  imageRef.current,
+                  {clipPath: 'inset(0 0 100% 0)'},
+                  {clipPath: 'inset(0 0 0% 0)', duration: 1.3, ease: 'power3.inOut'},
+                );
+              }
+              tl.from(
+                targets,
+                {autoAlpha: 0, y: 28, stagger: 0.12, duration: 0.8, ease: 'power3.out'},
+                '-=0.7',
               );
-            }
-            tl.from(
-              targets,
-              {autoAlpha: 0, y: 28, stagger: 0.12, duration: 0.8, ease: 'power3.out'},
-              '-=0.7',
-            );
 
-            // Decorative Ken Burns drift + scroll parallax — independent of
-            // the clip-path reveal above, never gates text visibility.
-            if (zoomRef.current) {
-              gsap.fromTo(zoomRef.current, {scale: 1}, {scale: 1.08, duration: 16, ease: 'power1.out'});
-              gsap.to(zoomRef.current, {
-                yPercent: 5,
-                ease: 'none',
-                scrollTrigger: {trigger: container.current, start: 'top top', end: 'bottom top', scrub: true},
-              });
-            }
-          },
-        );
-
-        return () => {
-          mm.revert();
+              // Decorative Ken Burns drift + scroll parallax — independent of
+              // the clip-path reveal above, never gates text visibility.
+              if (zoomRef.current) {
+                gsap.fromTo(zoomRef.current, {scale: 1}, {scale: 1.08, duration: 16, ease: 'power1.out'});
+                gsap.to(zoomRef.current, {
+                  yPercent: 5,
+                  ease: 'none',
+                  scrollTrigger: {trigger: container.current, start: 'top top', end: 'bottom top', scrub: true},
+                });
+              }
+            },
+          );
+        } catch {
           window.clearTimeout(safety);
-        };
-      } catch {
-        gsap.set(targets, {clearProps: 'all'});
+          gsap.set(targets, {clearProps: 'all'});
+        }
+      });
+
+      if (introAlreadyPlayed) {
+        startHeroTimeline();
         return undefined;
       }
+
+      const unsubscribe = onIntroDone(startHeroTimeline);
+      // Defensive fallback in case the intro overlay never dispatches (e.g.
+      // it failed to mount) — never leave the hero waiting indefinitely.
+      const fallback = window.setTimeout(startHeroTimeline, 2500);
+      return () => {
+        unsubscribe();
+        window.clearTimeout(fallback);
+      };
     },
-    {scope: container},
+    {scope: container, dependencies: [introAlreadyPlayed]},
   );
 
   return (

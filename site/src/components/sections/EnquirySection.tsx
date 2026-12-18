@@ -68,7 +68,7 @@ export function EnquirySection() {
           <dl className="mt-10 flex flex-col gap-3 border-t border-border pt-6 text-[0.9375rem]">
             <div className="flex gap-3">
               <dt className="w-24 shrink-0 text-primary/50">Phone</dt>
-              <dd>
+              <dd className="min-w-0 break-words">
                 <a href={telHref(SITE.phonePrimary)} className="text-[#01295B] hover:underline">
                   {SITE.phonePrimary}
                 </a>
@@ -80,7 +80,7 @@ export function EnquirySection() {
             </div>
             <div className="flex gap-3">
               <dt className="w-24 shrink-0 text-primary/50">WhatsApp</dt>
-              <dd>
+              <dd className="min-w-0 break-words">
                 <a
                   href={whatsappHref("Hi GSIM, I'd like to enquire about bulk construction materials.")}
                   target="_blank"
@@ -93,7 +93,7 @@ export function EnquirySection() {
             </div>
             <div className="flex gap-3">
               <dt className="w-24 shrink-0 text-primary/50">Email</dt>
-              <dd>
+              <dd className="min-w-0 break-words">
                 <a href={mailHref(SITE.email)} className="text-[#01295B] hover:underline">
                   {SITE.email}
                 </a>
@@ -101,7 +101,7 @@ export function EnquirySection() {
             </div>
             <div className="flex gap-3">
               <dt className="w-24 shrink-0 text-primary/50">Address</dt>
-              <dd>
+              <dd className="min-w-0 break-words">
                 <a
                   href={mapsHref()}
                   target="_blank"

@@ -40,11 +40,6 @@ export function MaterialExplorer() {
                     {String(index + 1).padStart(2, '0')}
                   </span>
                   <span className="font-heading text-xl tracking-tight md:text-2xl">{material.name}</span>
-                  {material.status === 'pending-confirmation' && (
-                    <span className="ml-auto text-[0.6875rem] uppercase tracking-[0.15em] text-[#B5790B]">
-                      Pending confirmation
-                    </span>
-                  )}
                 </button>
               </li>
             ))}

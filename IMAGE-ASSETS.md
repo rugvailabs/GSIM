@@ -71,8 +71,9 @@ Used only by the Construction Journey section on Home (`ConstructionJourney.tsx`
 
 | File | Native size | Subject | Used on |
 |---|---|---|---|
-| `GSIMLOGO.png` | 1535×1024, transparent background | GSIM logo lockup with tagline (alpha-transparent) | Header/nav bar only |
-| `logo-gsim.png` | 1536×1024, white card background | GSIM logo lockup with tagline (opaque) | Footer (needs an opaque or light backing — its dark-navy lettering would be unreadable directly on the navy footer without one) |
+| `gs-infra-minerals-logo.png` | 2170×725, transparent background | Current "GS Infra and Minerals" logo lockup (navy wordmark + amber icons, full "Premier Cement Supplier Nationwide" tagline) | Header (direct, ivory bg) and Footer (wrapped in a `bg-white p-3` card in `SiteFooter.tsx` — navy lettering needs a light backing on the navy footer, same reasoning `logo-gsim.png` used to document). Supplied (2026-12-18) as `GS-Infra&Minerals.png`; renamed to drop the `&`, same reasoning as the earlier `ACC-Footer 1.webp` rename. |
+| `GSIMLOGO.png` | 1535×1024, transparent background | Superseded logo lockup, no longer referenced in code | Unused — kept in case of rollback |
+| `logo-gsim.png` | 1536×1024, white card background | Superseded logo lockup, no longer referenced in code | Unused — kept in case of rollback |
 | `gsim7.png` | 1750×900 | Materials yard at golden hour: trucks, cement, bricks, forklift, crane | Home hero; Materials page CTA band; Projects page CTA band |
 | `gsim-image4.png` | 1690×950 | Staff reviewing plans at a materials yard | Home + About editorial intro; Projects gallery — "Villas" |
 | `gsim-image3.png` | 1690×950 | Close-up: cement, brick, block, rebar, stone slabs, aggregate | Materials page masthead; Projects gallery — "Commercial" |
@@ -82,6 +83,17 @@ Used only by the Construction Journey section on Home (`ConstructionJourney.tsx`
 | `gsim8.png` | 1690×950 | Aerial dusk view: active cranes beside finished towers/villas/clubhouse | Home + About + Industries CTA bands — "Gated Communities"; Material Explorer/detail — "Parking Pavers"; Projects gallery — "Apartments" |
 | `gsim-image5.png` | 1750×900 | Villas + mid-rise construction, crane, trucks | Projects page masthead; Home + Industries + About — "Apartments"; Projects gallery — "Apartments" |
 | `gsim-image2.png` | 1690×950 | Villas, apartment towers, glass commercial building under construction | About + Capabilities CTA bands; Home + Industries + About — "Commercial Developments"; Projects gallery — "Commercial" |
+
+## Asset register — favicon (`public/images/gsim-favicon.png` → `site/src/app/`)
+
+Supplied (2026-12-18) as `public/images/gsim-favicon.png` (1254×1254, navy rounded-square app-icon with white "GSIM" wordmark). Wired via Next.js's file-convention icons (no `metadata.icons` code needed):
+
+| File | Derived from | Purpose |
+|---|---|---|
+| `site/src/app/icon.png` | `gsim-favicon.png`, resized to 512×512 | Modern `<link rel="icon">` (PNG) |
+| `site/src/app/favicon.ico` | `gsim-favicon.png`, multi-res (16/32/48/64px) | Legacy `/favicon.ico` request, browser tab icon |
+
+Both replace Next.js's default placeholder icon that shipped with the project scaffold.
 
 ## Asset register — unused, awaiting direction
 
@@ -103,19 +115,20 @@ Supplied (2026-12-18) in `site/public/images/` but not wired into any page yet:
 | Industries We Serve (`/industries`) | `GSIM-image.png` | Sticky crossfade reuses each industry's homepage image |
 | Our Capabilities (`/capabilities`) | `gsim-image1.png` | No material/industry photography — typographic/editorial only |
 | Projects & Applications (`/projects`) | `gsim-image5.png` | 8-image filterable gallery, see `src/lib/projects.ts` |
-| Contact (`/contact`) | None — solid navy header | Google Maps embed instead of a photo |
+| Contact (`/contact`) | `contact-banner.png` | Hard hat, blueprints and bricks at a site; Google Maps embed further down the page for the actual location |
 
 ## Known gaps / requests for final photography
 
 Recommended resolution/aspect ratio for all replacements: **16:9 or 4:3, ≥2000px on the long edge**, so the same crops work across hero/masthead bands, 4:3 material panels, and square/portrait industry crops without layout changes.
 
 - [ ] Dedicated photography for **Flooring** and **Parking Pavers** — the only two material categories still on general-purpose images (see the material-specific register above).
-- [x] A transparent-background version of the logo — supplied as `GSIMLOGO.png` (2026-12-18) and now used in the header. Still only a nav-bar-height lockup, not a true overlay-on-photography header (header background stays solid ivory).
+- [x] A transparent-background version of the logo — supplied as `GSIMLOGO.png` (2026-12-18), then superseded by `gs-infra-minerals-logo.png` (2026-12-18), now used in header and footer. Still only a nav-bar-height lockup, not a true overlay-on-photography header (header background stays solid ivory).
+- [x] A favicon — supplied as `gsim-favicon.png` (2026-12-18), wired as `site/src/app/icon.png` + `favicon.ico`, replacing Next.js's default placeholder.
 - [ ] Gypcrete / Gypsum Plaster specific *product* photography (bag/finish close-up) — the current `gypsum-plaster-material.png` is a general plastering/interior shot, not a Gypcrete-branded product photo.
 - [x] Cement brand logos — supplied (2026-12-18) and live in `site/public/brands/`; see the dedicated register above. Usage-rights confirmation for these trademarks is still the client's responsibility.
 - [x] Distinct photography per material category — 7 of 9 now covered via `public/materials/` (2026-12-18); Flooring and Parking Pavers remain outstanding (see above).
 - [ ] Real completed-project photography, once available, to replace the "illustrative imagery" framing on the Projects & Applications page.
-- [ ] A dedicated Contact-page photo or office exterior shot, if a photo header is preferred over the current solid-navy one.
+- [x] A dedicated Contact-page masthead photo — supplied as `contact-banner.png` (2026-12-18), replacing the solid-navy header.
 - [ ] **Construction Journey photorealistic villa renders** (2026-12-18, supersedes the earlier 3D-visualization entry): the 3D scene was rejected and replaced with an image-crossfade section (see DESIGN.md "Construction Journey — image scrollytelling (v3)"). Six photorealistic renders of one modern two-storey villa are needed at `public/construction-journey/01-foundation.webp` through `06-final-finishing.webp` — same camera, dimensions, lighting, composition and background across all six, showing foundation → structural frame → floor slabs → walls/openings → interior surfaces → a fully finished villa. Currently filled with clearly-labeled temporary schematic placeholders (see the dedicated register above); this is a blocking gap, not optional.
 
 ## Optimization

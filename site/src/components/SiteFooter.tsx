@@ -12,7 +12,15 @@ export function SiteFooter() {
       <div className="mx-auto max-w-[1600px] px-6 py-20 md:px-12 lg:py-28">
         <div className="grid grid-cols-1 gap-14 lg:grid-cols-[1.5fr_1fr_1.1fr]">
           <div className="max-w-sm">
-            <Image src="/images/logo-gsim.png" alt="GSIM" width={240} height={162} className="h-20 w-auto md:h-24" />
+            <div className="inline-block bg-white p-3">
+              <Image
+                src="/images/gs-infra-minerals-logo.png"
+                alt="GS Infra and Minerals"
+                width={2170}
+                height={725}
+                className="h-14 w-auto md:h-16"
+              />
+            </div>
             <p className="mt-6 font-heading text-xl tracking-tight text-white md:text-2xl">{SITE.tagline}</p>
             <p className="mt-3 text-sm text-white/55">{SITE.companyLegalName}</p>
           </div>
@@ -73,7 +81,7 @@ export function SiteFooter() {
                 <dt className="text-xs uppercase tracking-[0.15em] text-white/40">Address</dt>
                 <dd className="mt-1">
                   <a
-                    href={mapsHref(SITE.address.full)}
+                    href={mapsHref()}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-white/90 hover:text-[#F9AB10]"

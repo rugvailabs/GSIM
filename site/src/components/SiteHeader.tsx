@@ -44,11 +44,11 @@ export function SiteHeader() {
           heading={
             <Link href="/" aria-label="GSIM Construction Materials — home" className="flex items-center">
               <Image
-                src="/images/GSIMLOGO.png"
-                alt="GSIM"
-                width={1535}
-                height={1024}
-                className={`w-auto transition-[height] duration-300 ${isScrolled ? 'h-12' : 'h-16'}`}
+                src="/images/gs-infra-minerals-logo.png"
+                alt="GS Infra and Minerals"
+                width={2170}
+                height={725}
+                className={`w-auto transition-[height] duration-300 ${isScrolled ? 'h-10' : 'h-14'}`}
                 priority
               />
             </Link>

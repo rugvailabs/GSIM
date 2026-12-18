@@ -1,16 +1,23 @@
 'use client';
 
 import {useGSAP} from '@gsap/react';
+import {Carousel, type CarouselHandle} from '@astryxdesign/core/Carousel';
 import gsap from 'gsap';
 import {ScrollTrigger} from 'gsap/ScrollTrigger';
 import Image from 'next/image';
-import {useRef} from 'react';
+import {useEffect, useRef} from 'react';
 import {APPLICATIONS} from '@/lib/applications';
+import {usePrefersReducedMotion} from '@/lib/usePrefersReducedMotion';
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
+const AUTOPLAY_INTERVAL_MS = 2000;
+
 export function ProjectApplications() {
   const section = useRef<HTMLDivElement>(null);
+  const carousel = useRef<CarouselHandle>(null);
+  const isPaused = useRef(false);
+  const reducedMotion = usePrefersReducedMotion();
 
   useGSAP(
     () => {
@@ -35,6 +42,17 @@ export function ProjectApplications() {
     {scope: section},
   );
 
+  useEffect(() => {
+    if (reducedMotion) return undefined;
+    let index = 0;
+    const id = window.setInterval(() => {
+      if (isPaused.current) return;
+      index = (index + 1) % APPLICATIONS.length;
+      carousel.current?.scrollTo(index);
+    }, AUTOPLAY_INTERVAL_MS);
+    return () => window.clearInterval(id);
+  }, [reducedMotion]);
+
   return (
     <section id="applications" ref={section} className="bg-[#01295B] py-24 lg:py-32">
       <div className="mx-auto max-w-[1600px] px-6 md:px-12">
@@ -46,27 +64,35 @@ export function ProjectApplications() {
         </div>
       </div>
 
-      <div className="flex gap-6 overflow-x-auto px-6 pb-4 snap-x snap-mandatory md:px-12">
-        {APPLICATIONS.map((application) => (
-          <figure
-            key={application.image}
-            data-application-card
-            className="relative aspect-[4/5] w-[78vw] shrink-0 snap-start overflow-hidden bg-[#0E2440] sm:w-[48vw] lg:w-[30vw]"
-          >
-            <Image
-              src={application.image}
-              alt={`Illustrative photograph — ${application.caption}`}
-              fill
-              loading="eager"
-              sizes="(min-width: 1024px) 30vw, (min-width: 640px) 48vw, 78vw"
-              className="object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-            <figcaption className="absolute bottom-0 left-0 right-0 p-5 text-sm text-white/90">
-              {application.caption}
-            </figcaption>
-          </figure>
-        ))}
+      <div
+        onMouseEnter={() => (isPaused.current = true)}
+        onMouseLeave={() => (isPaused.current = false)}
+        onFocus={() => (isPaused.current = true)}
+        onBlur={() => (isPaused.current = false)}
+        className="px-6 md:px-12"
+      >
+        <Carousel gap={1.5} hasSnap hasLoop handleRef={carousel} label="Where our materials go">
+          {APPLICATIONS.map((application) => (
+            <figure
+              key={application.image}
+              data-application-card
+              className="relative aspect-[4/5] w-[78vw] shrink-0 overflow-hidden bg-[#0E2440] sm:w-[48vw] lg:w-[30vw]"
+            >
+              <Image
+                src={application.image}
+                alt={`Illustrative photograph — ${application.caption}`}
+                fill
+                loading="eager"
+                sizes="(min-width: 1024px) 30vw, (min-width: 640px) 48vw, 78vw"
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+              <figcaption className="absolute bottom-0 left-0 right-0 p-5 text-sm text-white/90">
+                {application.caption}
+              </figcaption>
+            </figure>
+          ))}
+        </Carousel>
       </div>
     </section>
   );

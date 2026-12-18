@@ -113,7 +113,7 @@ Neither enquiry form (`EnquirySection` on Home, `ContactForm` on `/contact`) cla
 
 The Contact page's form is the richer of the two (adds Project Type, Quantity Required and Delivery Location, built from `INDUSTRIES`/`MATERIALS` data) and supports a `?material=<slug>` query param (read via `useSearchParams`, wrapped in `<Suspense>` per Next's requirement) to preselect a material — every "Enquire About {material}" link from the Material Solutions page uses this. The Home page's form stays simpler by design (name/phone/email/material/message) as a low-friction same-page option.
 
-The Contact page's Google Maps embed (`mapsEmbedSrc()` in `site-config.ts`, a key-less `google.com/maps?...&output=embed` iframe) resolves the pin from the address **text**, not a verified coordinate — it is explicitly captioned as not independently pin-verified. Confirm the exact pin (or switch to a verified lat/lng) before relying on it for real directions.
+The Contact page's Google Maps embed (`mapsEmbedSrc()` in `site-config.ts`, a key-less `google.com/maps?...&output=embed` iframe) and the footer/enquiry "Get Directions" links (`mapsHref()`) all resolve from `SITE.address.coordinates` (client-confirmed lat/lng, 2026-12-18), not an address-text search — so the pin is exact rather than geocoding-dependent. Both functions take no arguments; there is only one business address, so there is nothing to pass.
 
 ## WhatsApp integration
 

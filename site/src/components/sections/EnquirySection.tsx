@@ -103,7 +103,7 @@ export function EnquirySection() {
               <dt className="w-24 shrink-0 text-primary/50">Address</dt>
               <dd>
                 <a
-                  href={mapsHref(SITE.address.full)}
+                  href={mapsHref()}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-[#01295B] hover:underline"

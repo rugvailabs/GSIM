@@ -1,4 +1,5 @@
 import type {Metadata} from 'next';
+import Image from 'next/image';
 import {Suspense} from 'react';
 import {ContactForm} from '@/components/sections/ContactForm';
 import {mailHref, mapsEmbedSrc, mapsHref, telHref, whatsappHref, SITE} from '@/lib/site-config';
@@ -12,8 +13,17 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-      <section className="bg-[#01295B]">
-        <div className="mx-auto max-w-[1600px] px-6 pb-16 pt-28 md:px-12 lg:pt-36">
+      <section className="relative isolate flex min-h-[50svh] flex-col justify-end overflow-hidden bg-[#01295B]">
+        <Image
+          src="/images/contact-banner.png"
+          alt="Illustrative photograph of a site hard hat, blueprints and bricks staged at a construction site at sunrise"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#01295B] via-[#01295B]/70 to-[#01295B]/30" />
+        <div className="relative z-10 mx-auto w-full max-w-[1600px] px-6 pb-16 pt-28 md:px-12 lg:pt-36">
           <span className="text-sm font-medium uppercase tracking-[0.3em] text-[#F9AB10]">Contact</span>
           <h1 className="mt-5 max-w-2xl font-heading text-[clamp(2rem,4.5vw,3.5rem)] leading-[1.05] tracking-tight text-white">
             Request a Quote
@@ -73,7 +83,7 @@ export default function ContactPage() {
                 </dd>
                 <dd className="mt-2">
                   <a
-                    href={mapsHref(SITE.address.full)}
+                    href={mapsHref()}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-sm font-medium uppercase tracking-[0.1em] text-[#01295B] underline underline-offset-4 hover:text-[#B5790B]"
@@ -87,15 +97,12 @@ export default function ContactPage() {
             <div className="mt-8 aspect-[4/3] w-full overflow-hidden border border-border">
               <iframe
                 title="GSIM office location"
-                src={mapsEmbedSrc(SITE.address.full)}
+                src={mapsEmbedSrc()}
                 loading="lazy"
                 className="h-full w-full border-0"
                 referrerPolicy="no-referrer-when-downgrade"
               />
             </div>
-            <p className="mt-2 text-xs text-primary/50">
-              Map position is resolved from the address text above and has not been independently pin-verified.
-            </p>
           </div>
 
           <Suspense fallback={null}>

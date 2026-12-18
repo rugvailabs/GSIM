@@ -11,6 +11,8 @@ export const SITE = {
     line2: 'Road No. 34, Sri Ayyappa Society',
     line3: 'Madhapur, Hyderabad, Telangana, India',
     full: 'Gaddam Residency, Plot No. 595 & 596, Road No. 34, Sri Ayyappa Society, Madhapur, Hyderabad, Telangana, India',
+    // Confirmed pin (2026-12-18) — do not derive from the address text instead.
+    coordinates: {lat: 17.44652944689335, lng: 78.3911821},
   },
   // Confirmed WhatsApp-enabled number (2026-12-18) — do not swap to the
   // secondary number without re-confirming it also has WhatsApp active.
@@ -19,9 +21,9 @@ export const SITE = {
 
 export const telHref = (phone: string) => `tel:${phone.replace(/[^\d+]/g, '')}`;
 export const mailHref = (email: string) => `mailto:${email}`;
-export const mapsHref = (address: string) =>
-  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
-export const mapsEmbedSrc = (address: string) =>
-  `https://www.google.com/maps?q=${encodeURIComponent(address)}&output=embed`;
+export const mapsHref = () =>
+  `https://www.google.com/maps/search/?api=1&query=${SITE.address.coordinates.lat},${SITE.address.coordinates.lng}`;
+export const mapsEmbedSrc = () =>
+  `https://www.google.com/maps?q=${SITE.address.coordinates.lat},${SITE.address.coordinates.lng}&output=embed`;
 export const whatsappHref = (message: string) =>
   `https://wa.me/${SITE.whatsappNumber.replace(/[^\d]/g, '')}?text=${encodeURIComponent(message)}`;

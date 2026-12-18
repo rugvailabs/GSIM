@@ -2,7 +2,7 @@
 
 Central record of every image used on the site: where it's used, what it depicts, and its licensing/status. Update this file whenever an image is added, replaced, or reassigned — never swap an image in a component without updating its row here.
 
-All images live in `public/images/` and are referenced by root-relative path (`/images/<file>`).
+Images live in `public/images/` (general photography), `public/materials/` (per-material photography), and `public/brands/` (cement brand logos), each referenced by its root-relative path.
 
 ## Status legend
 
@@ -11,35 +11,35 @@ All images live in `public/images/` and are referenced by root-relative path (`/
 
 ## Source & licensing note
 
-These 10 files were supplied directly in the project folder at project start (`C:\GSIM\images`, now `site/public/images/`). Their original source, photographer, and license were **not provided** and have not been independently verified by this build. They are used as temporary illustrative placeholders only, per the client's instruction not to delay development over missing final photography. **Before this site goes to production, each image's licensing must be confirmed (or the image replaced with a confirmed-licensed photo)** — "it was in the project folder" is not proof of usage rights.
+Photography in `public/images/` was supplied directly in the project folder at project start and in later batches; `public/materials/` and `public/brands/` were supplied by the client on 2026-12-18. Original source, photographer, and license were **not provided** for any of these and have not been independently verified by this build. They are used as temporary illustrative placeholders only, per the client's instruction not to delay development over missing final assets. **Before this site goes to production, each image's licensing must be confirmed (or the image replaced with a confirmed-licensed asset)** — "it was supplied by the client" is not proof of usage rights for third-party stock or trademarks.
 
-## Asset register — by file
+## Asset register — material-specific photography (`public/materials/`)
 
-With only 10 source images spread across 7 pages (9 material categories, 5 industries, an 8-image project gallery, and 6 page mastheads), every photo is deliberately reused multiple times with different, honest captions. This is expected under the current asset constraints, not an oversight.
+Supplied by the client (2026-12-18), replacing the general-purpose photos previously reused for these materials. Used on both the Home page's Material Explorer and each material's detail section on `/materials` (`src/lib/materials.ts` → `image` field drives both).
 
-| File | Native size | Subject | Used on |
-|---|---|---|---|
-| `GSIMLOGO.png` | 1535×1024, transparent background | GSIM logo lockup with tagline (alpha-transparent) | Header/nav bar only |
-| `logo-gsim.png` | 1536×1024, white card background | GSIM logo lockup with tagline (opaque) | Footer (needs an opaque or light backing — its dark-navy lettering would be unreadable directly on the navy footer without one) |
-| `gsim7.png` | 1750×900 | Materials yard at golden hour: trucks, cement, bricks, forklift, crane | Home hero; Materials page CTA band; Projects page CTA band; Material Explorer/detail — "Blocks" |
-| `gsim-image4.png` | 1690×950 | Staff reviewing plans at a materials yard | Home + About editorial intro; Material Explorer/detail — "Gypsum Plaster"; Projects gallery — "Villas" |
-| `gsim-image3.png` | 1690×950 | Close-up: cement, brick, block, rebar, stone slabs, aggregate | Materials page masthead; Material Explorer/detail — "Cement"; Projects gallery — "Commercial" |
-| `gsim-image1.png` | 1750×900 | Yard overview: cement bags, brick, TMT coils, pavers, forklift | Capabilities masthead; Material Explorer/detail — "Bricks"; Projects gallery — "Residential" |
-| `gsim6.png` | 1750×900 | Villas and towers at dusk, landscaped street | Home + Industries + About — "Independent Houses"; Material Explorer/detail — "Flooring"; Projects gallery — "Residential" |
-| `GSIM-image.png` | 1690×950 | Gated community street, apartments + villas, dusk | Industries page masthead + "Villas"; Material Explorer/detail — "Tiles"; Projects gallery — "Villas" |
-| `gsim8.png` | 1690×950 | Aerial dusk view: active cranes beside finished towers/villas/clubhouse | Home + About + Industries CTA bands — "Gated Communities"; Material Explorer/detail — "Parking Pavers"; Projects gallery — "Apartments" |
-| `gsim-image5.png` | 1750×900 | Villas + mid-rise construction, crane, trucks | Projects page masthead; Home + Industries + About — "Apartments"; Material Explorer/detail — "Steel & TMT Bars"; Projects gallery — "Apartments" |
-| `gsim-image2.png` | 1690×950 | Villas, apartment towers, glass commercial building under construction | About + Capabilities CTA bands; Home + Industries + About — "Commercial Developments"; Material Explorer/detail — "Construction Mixtures"; Projects gallery — "Commercial" |
+| Material | File | Subject |
+|---|---|---|
+| Cement | `cement-material.png` | Cement mixer pouring at an active site, bagged cement stacked in foreground |
+| Bricks | `bricks-material.png` | Worker laying a brick wall, stacked brick pallets |
+| Blocks | `blocks-material.png` | Workers laying concrete block wall, block pallets in foreground |
+| Construction Mixtures | `mixtures-material.png` | Aggregate/sand/cement buckets, mixer, worker plastering a wall |
+| Steel & TMT Bars | `steel-material.png` | Bundled rebar at a site, worker cutting rebar, structural frame behind |
+| Tiles | `tiles-material.png` | Worker tiling a wall, tile samples and tools in foreground |
+| Gypsum Plaster | `gypsum-plaster-material.png` | Plastered interior room, gypsum bags and trowel |
 
-## Asset register — cement brand logos
+**Not yet covered** — Flooring and Parking Pavers have no dedicated photo supplied; they continue to use general-purpose images (`gsim6.png` and `gsim8.png` respectively — see table below). Supply dedicated photography for these two to complete the set.
 
-Supplied directly by the client (2026-12-18) in `site/public/brands/`, used on the Cement Brands We Supply section (`BrandsShowcase.tsx`, appears on Home and the Materials page). Each sits on its own white card regardless of source background — see DESIGN.md "Cement brands" for why.
+**Note:** the supplied folder was named `Material Solutions/` with per-word-capitalized filenames (e.g. `Gypsum Plaster.png`) — renamed to `public/materials/<slug>-material.png` (lowercase, no spaces) since spaces in a path break as a URL; same issue and fix as the earlier `ACC-Footer 1.webp` rename.
+
+## Asset register — cement brand logos (`public/brands/`)
+
+Supplied directly by the client (2026-12-18), used on the Cement Brands We Supply section (`BrandsShowcase.tsx`, appears on Home and the Materials page). Each sits on its own white card regardless of source background — see DESIGN.md "Cement brands" for why.
 
 | Brand | File | Background |
 |---|---|---|
 | UltraTech Cement | `ultratech-cement-logo.png` | Transparent |
 | Bharathi Cement | `bharathi-logo.png` | Transparent |
-| ACC | `ACC-Footer-1.webp` (renamed from `ACC-Footer 1.webp` — spaces in filenames break URL paths) | Transparent |
+| ACC | `ACC-Footer-1.webp` (renamed from `ACC-Footer 1.webp`) | Transparent |
 | Ambuja Cement | `Ambuja.jpg` | Opaque white |
 | Sagar Cement | `Sagar.jpg` | Opaque white |
 | Maha Cement | `maha-cement-logo-white2021-1.png` | Transparent (red/black ink, despite the filename) |
@@ -51,6 +51,22 @@ Supplied directly by the client (2026-12-18) in `site/public/brands/`, used on t
 | Parasakti Cement | `parasakthi-logo-small.jpg` | Opaque brand-orange (same caveat as Ramco) |
 
 **Licensing note:** these are real third-party trademarks. Usage-rights confirmation is the client's responsibility; this build has not independently verified permission to display them.
+
+## Asset register — general photography (`public/images/`)
+
+| File | Native size | Subject | Used on |
+|---|---|---|---|
+| `GSIMLOGO.png` | 1535×1024, transparent background | GSIM logo lockup with tagline (alpha-transparent) | Header/nav bar only |
+| `logo-gsim.png` | 1536×1024, white card background | GSIM logo lockup with tagline (opaque) | Footer (needs an opaque or light backing — its dark-navy lettering would be unreadable directly on the navy footer without one) |
+| `gsim7.png` | 1750×900 | Materials yard at golden hour: trucks, cement, bricks, forklift, crane | Home hero; Materials page CTA band; Projects page CTA band |
+| `gsim-image4.png` | 1690×950 | Staff reviewing plans at a materials yard | Home + About editorial intro; Projects gallery — "Villas" |
+| `gsim-image3.png` | 1690×950 | Close-up: cement, brick, block, rebar, stone slabs, aggregate | Materials page masthead; Projects gallery — "Commercial" |
+| `gsim-image1.png` | 1750×900 | Yard overview: cement bags, brick, TMT coils, pavers, forklift | Capabilities masthead; Projects gallery — "Residential" |
+| `gsim6.png` | 1750×900 | Villas and towers at dusk, landscaped street | Home + Industries + About — "Independent Houses"; Material Explorer/detail — "Flooring"; Projects gallery — "Residential" |
+| `GSIM-image.png` | 1690×950 | Gated community street, apartments + villas, dusk | Industries page masthead + "Villas"; Projects gallery — "Villas" |
+| `gsim8.png` | 1690×950 | Aerial dusk view: active cranes beside finished towers/villas/clubhouse | Home + About + Industries CTA bands — "Gated Communities"; Material Explorer/detail — "Parking Pavers"; Projects gallery — "Apartments" |
+| `gsim-image5.png` | 1750×900 | Villas + mid-rise construction, crane, trucks | Projects page masthead; Home + Industries + About — "Apartments"; Projects gallery — "Apartments" |
+| `gsim-image2.png` | 1690×950 | Villas, apartment towers, glass commercial building under construction | About + Capabilities CTA bands; Home + Industries + About — "Commercial Developments"; Projects gallery — "Commercial" |
 
 ## Asset register — unused, awaiting direction
 
@@ -66,9 +82,9 @@ Supplied (2026-12-18) in `site/public/images/` but not wired into any page yet:
 
 | Page | Masthead/hero image | Notes |
 |---|---|---|
-| Home (`/`) | `gsim7.png` | Full-page section-by-section breakdown lives in the table above |
+| Home (`/`) | `gsim7.png` | Material Explorer uses per-material photos from `public/materials/` where supplied |
 | About (`/about`) | `gsim8.png` | |
-| Material Solutions (`/materials`) | `gsim-image3.png` | Each of the 9 materials gets its own detail section with a distinct image (see table above) |
+| Material Solutions (`/materials`) | `gsim-image3.png` | Each material's detail section uses its dedicated photo from `public/materials/` (7 of 9 covered — see that register) |
 | Industries We Serve (`/industries`) | `GSIM-image.png` | Sticky crossfade reuses each industry's homepage image |
 | Our Capabilities (`/capabilities`) | `gsim-image1.png` | No material/industry photography — typographic/editorial only |
 | Projects & Applications (`/projects`) | `gsim-image5.png` | 8-image filterable gallery, see `src/lib/projects.ts` |
@@ -78,14 +94,15 @@ Supplied (2026-12-18) in `site/public/images/` but not wired into any page yet:
 
 Recommended resolution/aspect ratio for all replacements: **16:9 or 4:3, ≥2000px on the long edge**, so the same crops work across hero/masthead bands, 4:3 material panels, and square/portrait industry crops without layout changes.
 
-- [ ] Distinct photography per material category — most categories currently share a crop with another page's use of the same file.
+- [ ] Dedicated photography for **Flooring** and **Parking Pavers** — the only two material categories still on general-purpose images (see the material-specific register above).
 - [x] A transparent-background version of the logo — supplied as `GSIMLOGO.png` (2026-12-18) and now used in the header. Still only a nav-bar-height lockup, not a true overlay-on-photography header (header background stays solid ivory).
-- [ ] Gypcrete / Gypsum Plaster specific product photography, once supply is confirmed.
+- [ ] Gypcrete / Gypsum Plaster specific *product* photography (bag/finish close-up) — the current `gypsum-plaster-material.png` is a general plastering/interior shot, not a Gypcrete-branded product photo.
 - [x] Cement brand logos — supplied (2026-12-18) and live in `site/public/brands/`; see the dedicated register above. Usage-rights confirmation for these trademarks is still the client's responsibility.
+- [x] Distinct photography per material category — 7 of 9 now covered via `public/materials/` (2026-12-18); Flooring and Parking Pavers remain outstanding (see above).
 - [ ] Real completed-project photography, once available, to replace the "illustrative imagery" framing on the Projects & Applications page.
 - [ ] A dedicated Contact-page photo or office exterior shot, if a photo header is preferred over the current solid-navy one.
 - [ ] **Construction Journey 3D visualization** (2026-12-18): currently a parametric Three.js/React Three Fiber scene built from primitive geometry (boxes) with procedurally-generated canvas textures — no external asset was sourced or needed, and none is required for this to work correctly. If higher visual fidelity is wanted later: a professionally modeled **GLB/glTF building** with named mesh groups per construction stage (foundation, structural-frame, floor-slabs, walls, interior-surfaces, finishing) would let the scene swap primitive boxes for real architectural geometry with minimal code change (see DESIGN.md "If real assets become available"). Photographed/rendered **material textures** (brick, concrete, paver, tile — seamless, tileable, ≥512px) could likewise replace the procedural canvas patterns in `site/src/components/sections/journey/textures.ts`. Neither is required; both are optional upgrades.
 
 ## Optimization
 
-Images are served via `next/image` (automatic responsive `srcset`, lazy-loading except each page's `priority` masthead image and the Project Applications gallery which uses `loading="eager"` to avoid an empty-panel flash in its horizontally-scrolling track). No manual format conversion was needed — Next's built-in optimizer serves WebP/AVIF where the browser supports it. Swapping any file in `public/images/` for a same-named, same-aspect-ratio final photo requires **no** component/layout changes — only this document needs updating.
+Images are served via `next/image` (automatic responsive `srcset`, lazy-loading except each page's `priority` masthead image and the Project Applications gallery which uses `loading="eager"` to avoid an empty-panel flash in its horizontally-scrolling track). No manual format conversion was needed — Next's built-in optimizer serves WebP/AVIF where the browser supports it. Swapping any file in `public/images/`, `public/materials/` or `public/brands/` for a same-named, same-aspect-ratio final asset requires **no** component/layout changes — only this document needs updating.

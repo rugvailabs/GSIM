@@ -3,6 +3,7 @@
 import {Button} from '@astryxdesign/core/Button';
 import Image from 'next/image';
 import Link from 'next/link';
+import {RevealImage} from '@/components/motion/RevealImage';
 import type {Material} from '@/lib/materials';
 
 export function MaterialDetail({material, index, reverse}: {material: Material; index: number; reverse: boolean}) {
@@ -16,7 +17,11 @@ export function MaterialDetail({material, index, reverse}: {material: Material; 
           reverse ? 'lg:[&>*:first-child]:order-2' : ''
         }`}
       >
-        <div className="relative min-h-[280px] overflow-hidden lg:min-h-[420px]">
+        <RevealImage
+          variant="zoom-reveal"
+          fromScale={reverse ? 1.08 : 1.12}
+          className="relative min-h-[280px] lg:min-h-[420px]"
+        >
           <Image
             src={material.image}
             alt={`Illustrative photograph representing ${material.name}`}
@@ -24,7 +29,7 @@ export function MaterialDetail({material, index, reverse}: {material: Material; 
             sizes="(min-width: 1024px) 50vw, 100vw"
             className="object-cover"
           />
-        </div>
+        </RevealImage>
 
         <div className="flex flex-col justify-center">
           <div className="flex items-center gap-4">

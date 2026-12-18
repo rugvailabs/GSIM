@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import {RevealImage} from '@/components/motion/RevealImage';
 import {MATERIALS} from '@/lib/materials';
 import {INDUSTRIES} from '@/lib/industries';
 import {SITE} from '@/lib/site-config';
@@ -37,7 +38,7 @@ export function EditorialIntro() {
           </dl>
         </div>
 
-        <div className="relative min-h-[320px] overflow-hidden lg:col-span-7 lg:min-h-[640px]">
+        <RevealImage variant="zoom-reveal" className="relative min-h-[320px] lg:col-span-7 lg:min-h-[640px]">
           <Image
             src="/images/gsim-image4.png"
             alt="Illustrative photograph — site staff reviewing material plans at a construction materials yard"
@@ -49,7 +50,7 @@ export function EditorialIntro() {
           <span className="absolute bottom-4 left-4 text-[0.6875rem] uppercase tracking-[0.2em] text-white/80">
             Illustrative imagery
           </span>
-        </div>
+        </RevealImage>
       </div>
     </section>
   );

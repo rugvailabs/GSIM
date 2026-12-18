@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import {useEffect, useState} from 'react';
+import {RevealImage} from '@/components/motion/RevealImage';
 import {INDUSTRIES} from '@/lib/industries';
 
 export function IndustryStory() {
@@ -34,7 +35,7 @@ export function IndustryStory() {
       <div className="mx-auto max-w-[1600px] px-6 py-24 md:px-12 lg:py-32">
         <div className="grid grid-cols-1 gap-16 lg:grid-cols-2">
           <div className="hidden lg:block">
-            <div className="sticky top-32 aspect-[4/5] overflow-hidden">
+            <RevealImage variant="zoom-reveal" className="sticky top-32 aspect-[4/5]">
               {INDUSTRIES.map((industry, index) => (
                 <Image
                   key={industry.name}
@@ -47,13 +48,17 @@ export function IndustryStory() {
                   }`}
                 />
               ))}
-            </div>
+            </RevealImage>
           </div>
 
           <div className="flex flex-col gap-24">
             {INDUSTRIES.map((industry, index) => (
               <div key={industry.name} id={`industry-${industry.name}`} className="scroll-mt-32">
-                <div className="relative mb-6 aspect-[4/3] overflow-hidden lg:hidden">
+                <RevealImage
+                  variant="mask-reveal"
+                  maskDirection={index % 2 === 0 ? 'left' : 'right'}
+                  className="relative mb-6 aspect-[4/3] lg:hidden"
+                >
                   <Image
                     src={industry.image}
                     alt={`Illustrative photograph representing ${industry.name.toLowerCase()}`}
@@ -61,7 +66,7 @@ export function IndustryStory() {
                     sizes="100vw"
                     className="object-cover"
                   />
-                </div>
+                </RevealImage>
                 <span className="font-heading text-sm tabular-nums text-primary/40">
                   {String(index + 1).padStart(2, '0')}
                 </span>

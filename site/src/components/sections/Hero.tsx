@@ -3,16 +3,18 @@
 import {Button} from '@astryxdesign/core/Button';
 import {useGSAP} from '@gsap/react';
 import gsap from 'gsap';
+import {ScrollTrigger} from 'gsap/ScrollTrigger';
 import Image from 'next/image';
 import Link from 'next/link';
 import {useRef} from 'react';
 import {QUOTE_HREF} from '@/lib/nav';
 
-gsap.registerPlugin(useGSAP);
+gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 export function Hero() {
   const container = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLDivElement>(null);
+  const zoomRef = useRef<HTMLDivElement>(null);
   const kickerRef = useRef<HTMLSpanElement>(null);
   const lineOneRef = useRef<HTMLSpanElement>(null);
   const lineTwoRef = useRef<HTMLSpanElement>(null);
@@ -30,6 +32,7 @@ export function Hero() {
       const safety = window.setTimeout(() => {
         gsap.set(targets, {clearProps: 'all'});
         if (imageRef.current) gsap.set(imageRef.current, {clearProps: 'all'});
+        if (zoomRef.current) gsap.set(zoomRef.current, {clearProps: 'all'});
       }, 2500);
 
       try {
@@ -60,6 +63,17 @@ export function Hero() {
               {autoAlpha: 0, y: 28, stagger: 0.12, duration: 0.8, ease: 'power3.out'},
               '-=0.7',
             );
+
+            // Decorative Ken Burns drift + scroll parallax — independent of
+            // the clip-path reveal above, never gates text visibility.
+            if (zoomRef.current) {
+              gsap.fromTo(zoomRef.current, {scale: 1}, {scale: 1.08, duration: 16, ease: 'power1.out'});
+              gsap.to(zoomRef.current, {
+                yPercent: 5,
+                ease: 'none',
+                scrollTrigger: {trigger: container.current, start: 'top top', end: 'bottom top', scrub: true},
+              });
+            }
           },
         );
 
@@ -80,15 +94,17 @@ export function Hero() {
       ref={container}
       className="relative isolate flex min-h-[100svh] flex-col justify-end overflow-hidden bg-inverted"
     >
-      <div ref={imageRef} className="absolute inset-0">
-        <Image
-          src="/images/gsim7.png"
-          alt="GSIM materials yard at dusk — loaded trucks, stacked cement and brick, a crane under construction behind"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover"
-        />
+      <div ref={imageRef} className="absolute inset-0 overflow-hidden">
+        <div ref={zoomRef} className="absolute -inset-[3%]">
+          <Image
+            src="/images/gsim7.png"
+            alt="GSIM materials yard at dusk — loaded trucks, stacked cement and brick, a crane under construction behind"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
+          />
+        </div>
         <div className="absolute inset-0 bg-gradient-to-t from-[#01295B] via-[#01295B]/60 to-[#01295B]/15" />
         <div className="absolute inset-0 bg-gradient-to-r from-[#01295B]/45 via-transparent to-transparent" />
       </div>

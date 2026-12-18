@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import {useState} from 'react';
+import {RevealImage} from '@/components/motion/RevealImage';
 import {PROJECT_CATEGORIES, PROJECT_GALLERY, type ProjectCategory} from '@/lib/projects';
 
 export function ProjectGallery() {
@@ -32,13 +33,15 @@ export function ProjectGallery() {
         <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((item) => (
             <figure key={item.image + item.caption} className="relative aspect-[4/3] overflow-hidden bg-[#E7E1D4]">
-              <Image
-                src={item.image}
-                alt={`Illustrative photograph — ${item.caption}`}
-                fill
-                sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                className="object-cover"
-              />
+              <RevealImage variant="zoom-reveal" hoverZoom className="absolute inset-0">
+                <Image
+                  src={item.image}
+                  alt={`Illustrative photograph — ${item.caption}`}
+                  fill
+                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                  className="object-cover"
+                />
+              </RevealImage>
               <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
               <figcaption className="absolute bottom-0 left-0 right-0 p-4 text-sm text-white/90">
                 {item.caption}

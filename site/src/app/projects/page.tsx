@@ -1,7 +1,7 @@
 import type {Metadata} from 'next';
-import Image from 'next/image';
 import {ProjectGallery} from '@/components/sections/ProjectGallery';
 import {QuoteCtaBand} from '@/components/sections/QuoteCtaBand';
+import {BannerMedia} from '@/components/motion/BannerMedia';
 import {JOURNEY} from '@/lib/journey';
 
 export const metadata: Metadata = {
@@ -14,13 +14,12 @@ export default function ProjectsPage() {
   return (
     <>
       <section className="relative isolate flex min-h-[50svh] flex-col justify-end overflow-hidden bg-inverted">
-        <Image
+        <BannerMedia
           src="/images/gsim-image5.png"
           alt="Illustrative photograph of villas and mid-rise apartment construction with a crane"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover"
+          zoomOrigin="bottom right"
+          focalPoint="55% 50%"
+          zoomScale={1.1}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#01295B] via-[#01295B]/60 to-[#01295B]/20" />
         <div className="relative z-10 mx-auto w-full max-w-[1600px] px-6 pb-14 pt-28 md:px-12">

@@ -1,7 +1,7 @@
 import type {Metadata} from 'next';
-import Image from 'next/image';
 import {Suspense} from 'react';
 import {ContactForm} from '@/components/sections/ContactForm';
+import {BannerMedia} from '@/components/motion/BannerMedia';
 import {mailHref, mapsEmbedSrc, mapsHref, telHref, whatsappHref, SITE} from '@/lib/site-config';
 
 export const metadata: Metadata = {
@@ -14,13 +14,12 @@ export default function ContactPage() {
   return (
     <>
       <section className="relative isolate flex min-h-[50svh] flex-col justify-end overflow-hidden bg-[#01295B]">
-        <Image
+        <BannerMedia
           src="/images/contact-banner.png"
           alt="Illustrative photograph of a site hard hat, blueprints and bricks staged at a construction site at sunrise"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover"
+          zoomOrigin="right center"
+          focalPoint="68% 50%"
+          zoomScale={1.06}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#01295B] via-[#01295B]/70 to-[#01295B]/30" />
         <div className="relative z-10 mx-auto w-full max-w-[1600px] px-6 pb-16 pt-28 md:px-12 lg:pt-36">

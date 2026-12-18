@@ -104,6 +104,17 @@ export function SiteFooter() {
           </span>
           <span>Bulk construction material supply for houses, villas, gated communities, apartments &amp; commercial developments.</span>
         </div>
+        <div className="mt-4 text-xs text-white/40">
+          Developed by{' '}
+          <a
+            href="https://antelspark.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-white/60 hover:text-[#F9AB10] hover:underline underline-offset-4"
+          >
+            Antelspark Pvt Ltd
+          </a>
+        </div>
       </div>
     </footer>
   );

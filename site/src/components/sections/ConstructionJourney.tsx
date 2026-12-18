@@ -53,7 +53,7 @@ export function ConstructionJourney() {
         </div>
 
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[58%_1fr] lg:gap-16">
-          <div className="lg:sticky lg:top-28 lg:self-start">
+          <div className="hidden lg:sticky lg:top-28 lg:block lg:self-start">
             <div className="relative aspect-[6/5] overflow-hidden bg-[#F6F3EC]">
               {CONSTRUCTION_STAGES.map((item, index) => (
                 <Image

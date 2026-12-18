@@ -1,18 +1,21 @@
-import type {Metadata} from 'next';
 import {Suspense} from 'react';
 import {ContactForm} from '@/components/sections/ContactForm';
 import {BannerMedia} from '@/components/motion/BannerMedia';
+import {JsonLd} from '@/components/JsonLd';
+import {breadcrumbJsonLd, pageMetadata} from '@/lib/seo';
 import {mailHref, mapsEmbedSrc, mapsHref, telHref, whatsappHref, SITE} from '@/lib/site-config';
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'Contact & Request a Quote',
   description:
-    'Contact GS Infra and Minerals (GSIM) for a bulk construction material quote — phone, email, office address and an enquiry form.',
-};
+    'Contact GS Infra and Minerals (GSIM) in Madhapur, Hyderabad for a bulk construction material quote — phone, email, office address and an enquiry form.',
+  path: '/contact',
+});
 
 export default function ContactPage() {
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd([{name: 'Home', path: '/'}, {name: 'Contact', path: '/contact'}])} />
       <section className="relative isolate flex min-h-[50svh] flex-col justify-end overflow-hidden bg-[#01295B]">
         <BannerMedia
           src="/images/contact-banner.png"

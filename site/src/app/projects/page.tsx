@@ -1,18 +1,23 @@
-import type {Metadata} from 'next';
 import {ProjectGallery} from '@/components/sections/ProjectGallery';
 import {QuoteCtaBand} from '@/components/sections/QuoteCtaBand';
 import {BannerMedia} from '@/components/motion/BannerMedia';
+import {JsonLd} from '@/components/JsonLd';
 import {JOURNEY} from '@/lib/journey';
+import {breadcrumbJsonLd, pageMetadata} from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'Projects & Applications',
   description:
-    'Where GSIM materials apply — residential, villa, apartment and commercial construction, from foundation to finishing.',
-};
+    'Where GSIM materials apply — residential, villa, apartment and commercial construction across Hyderabad and Telangana, from foundation to finishing.',
+  path: '/projects',
+});
 
 export default function ProjectsPage() {
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd([{name: 'Home', path: '/'}, {name: 'Projects & Applications', path: '/projects'}])}
+      />
       <section className="relative isolate flex min-h-[50svh] flex-col justify-end overflow-hidden bg-inverted">
         <BannerMedia
           src="/images/gsim-image5.png"

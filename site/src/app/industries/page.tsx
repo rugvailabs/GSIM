@@ -1,17 +1,22 @@
-import type {Metadata} from 'next';
 import {IndustryStory} from '@/components/sections/IndustryStory';
 import {QuoteCtaBand} from '@/components/sections/QuoteCtaBand';
 import {BannerMedia} from '@/components/motion/BannerMedia';
+import {JsonLd} from '@/components/JsonLd';
+import {breadcrumbJsonLd, pageMetadata} from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'Industries We Serve',
   description:
-    'GSIM supplies bulk construction materials for independent houses, villas, gated communities, apartments and commercial developments.',
-};
+    'GSIM supplies bulk construction materials for independent houses, villas, gated communities, apartments and commercial developments across Hyderabad, Telangana and nationwide.',
+  path: '/industries',
+});
 
 export default function IndustriesPage() {
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd([{name: 'Home', path: '/'}, {name: 'Industries We Serve', path: '/industries'}])}
+      />
       <section className="relative isolate flex min-h-[50svh] flex-col justify-end overflow-hidden bg-inverted">
         <BannerMedia
           src="/images/GSIM-image.png"

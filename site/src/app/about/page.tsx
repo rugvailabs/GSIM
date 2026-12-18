@@ -1,22 +1,25 @@
-import type {Metadata} from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import {QuoteCtaBand} from '@/components/sections/QuoteCtaBand';
 import {IndustriesGrid} from '@/components/sections/IndustriesGrid';
 import {BannerMedia} from '@/components/motion/BannerMedia';
 import {RevealImage} from '@/components/motion/RevealImage';
+import {JsonLd} from '@/components/JsonLd';
 import {PRINCIPLES} from '@/lib/philosophy';
+import {breadcrumbJsonLd, pageMetadata} from '@/lib/seo';
 import {SITE} from '@/lib/site-config';
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'About GSIM',
   description:
-    'GS Infra and Minerals (GSIM) supplies bulk construction materials to builders, developers and contractors — a single point of procurement across every core material category.',
-};
+    'GS Infra and Minerals (GSIM) supplies bulk construction materials to builders, developers and contractors in Hyderabad, Telangana and nationwide — a single point of procurement across every core material category.',
+  path: '/about',
+});
 
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd([{name: 'Home', path: '/'}, {name: 'About GSIM', path: '/about'}])} />
       <section className="relative isolate flex min-h-[60svh] flex-col justify-end overflow-hidden bg-inverted">
         <BannerMedia
           src="/images/gsim8.png"

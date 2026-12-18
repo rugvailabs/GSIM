@@ -1,17 +1,22 @@
-import type {Metadata} from 'next';
 import {QuoteCtaBand} from '@/components/sections/QuoteCtaBand';
 import {BannerMedia} from '@/components/motion/BannerMedia';
+import {JsonLd} from '@/components/JsonLd';
 import {CAPABILITIES, PROCESS_STEPS} from '@/lib/capabilities';
+import {breadcrumbJsonLd, pageMetadata} from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'Our Capabilities',
   description:
-    'Bulk material procurement, sourcing and coordination, project-based supply and multi-material procurement from GSIM.',
-};
+    'Bulk material procurement, sourcing and coordination, project-based supply and multi-material procurement from GSIM, serving builders across Hyderabad, Telangana and nationwide.',
+  path: '/capabilities',
+});
 
 export default function CapabilitiesPage() {
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd([{name: 'Home', path: '/'}, {name: 'Our Capabilities', path: '/capabilities'}])}
+      />
       <section className="relative isolate flex min-h-[50svh] flex-col justify-end overflow-hidden bg-inverted">
         <BannerMedia
           src="/images/gsim-image1.png"

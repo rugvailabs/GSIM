@@ -1,20 +1,25 @@
-import type {Metadata} from 'next';
 import {BrandsShowcase} from '@/components/sections/BrandsShowcase';
 import {MaterialDetail} from '@/components/sections/MaterialDetail';
 import {MaterialJumpNav} from '@/components/sections/MaterialJumpNav';
 import {QuoteCtaBand} from '@/components/sections/QuoteCtaBand';
 import {BannerMedia} from '@/components/motion/BannerMedia';
+import {JsonLd} from '@/components/JsonLd';
 import {MATERIALS} from '@/lib/materials';
+import {breadcrumbJsonLd, pageMetadata} from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'Material Solutions',
   description:
-    'Cement, bricks, blocks, construction mixtures, steel & TMT bars, tiles, flooring and parking pavers — bulk material solutions from GSIM.',
-};
+    'Cement, bricks, blocks, construction mixtures, steel & TMT bars, tiles, flooring and parking pavers — bulk material solutions from GSIM, supplied across Hyderabad, Telangana and nationwide.',
+  path: '/materials',
+});
 
 export default function MaterialsPage() {
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd([{name: 'Home', path: '/'}, {name: 'Material Solutions', path: '/materials'}])}
+      />
       <section className="relative isolate flex min-h-[50svh] flex-col justify-end overflow-hidden bg-inverted">
         <BannerMedia
           src="/images/gsim-image3.png"

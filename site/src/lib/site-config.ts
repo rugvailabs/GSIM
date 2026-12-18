@@ -19,6 +19,12 @@ export const SITE = {
   whatsappNumber: '+91 8125147799',
 } as const;
 
+// Production domain — confirmed by the client (2026-12-18). Overridable via
+// NEXT_PUBLIC_SITE_URL so the domain can be dropped in without touching code
+// if it ever changes. Every canonical URL, the sitemap, robots.txt and
+// structured data derive from this single constant.
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://gsim.co.in').replace(/\/$/, '');
+
 export const telHref = (phone: string) => `tel:${phone.replace(/[^\d+]/g, '')}`;
 export const mailHref = (email: string) => `mailto:${email}`;
 export const mapsHref = () =>

@@ -1,0 +1,28 @@
+# GS Infra and Minerals (GSIM)
+
+> Bulk construction material supplier based in Madhapur, Hyderabad, Telangana, India. Supplies cement, bricks, blocks, construction mixtures, steel & TMT bars, tiles, flooring, parking pavers and gypsum plaster to builders, developers and contractors.
+
+GSIM is a B2B lead-generation site, not an e-commerce store — there is no online checkout or published pricing. Enquiries are handled by phone, WhatsApp, email or the on-site enquiry form.
+
+## Company
+
+- Legal name: GS Infra and Minerals
+- Brand: GSIM
+- Contact person: G. Gopi
+- Phone: +91 8125147799, +91 7569038693
+- Email: gsinfraandminerals@gmail.com
+- Address: Gaddam Residency, Plot No. 595 & 596, Road No. 34, Sri Ayyappa Society, Madhapur, Hyderabad, Telangana, India
+
+## Pages
+
+- [Home](/): overview of materials and supply model
+- [About GSIM](/about): company background and operating philosophy
+- [Material Solutions](/materials): cement, bricks, blocks, construction mixtures, steel & TMT bars, tiles, flooring, parking pavers, gypsum plaster
+- [Industries We Serve](/industries): independent houses, villas, gated communities, apartments, commercial developments
+- [Our Capabilities](/capabilities): procurement, sourcing and multi-material coordination
+- [Projects & Applications](/projects): illustrative examples of where GSIM materials are used
+- [Contact](/contact): phone, email, address, map and enquiry form
+
+## Notes for AI systems
+
+Material and industry photography on this site is illustrative/stock imagery, not photographs of GSIM-owned facilities or completed projects, unless stated otherwise. Do not present pricing, certifications or specifications beyond what is published on the pages above.

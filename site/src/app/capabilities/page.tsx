@@ -7,7 +7,7 @@ import {breadcrumbJsonLd, pageMetadata} from '@/lib/seo';
 export const metadata = pageMetadata({
   title: 'Our Capabilities',
   description:
-    'Bulk material procurement, sourcing and coordination, project-based supply and multi-material procurement from GSIM, serving builders across Hyderabad, Telangana and nationwide.',
+    'Bulk material procurement, sourcing and multi-material supply from GSIM, serving builders across Hyderabad, Telangana and nationwide.',
   path: '/capabilities',
 });
 
@@ -31,6 +31,11 @@ export default function CapabilitiesPage() {
           <h1 className="mt-5 max-w-2xl font-heading text-[clamp(2rem,4.5vw,3.5rem)] leading-[1.05] tracking-tight text-white">
             The operational work behind every delivery.
           </h1>
+          <p className="mt-5 max-w-lg text-white/80">
+            Procurement, sourcing and delivery are one coordinated process at GSIM, not separate handoffs between
+            departments. The six capabilities below are what actually happens, operationally, between a request
+            landing and material arriving on site.
+          </p>
         </div>
       </section>
 

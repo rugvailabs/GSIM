@@ -32,7 +32,8 @@ export default function ContactPage() {
           </h1>
           <p className="mt-5 max-w-lg text-white/80">
             Tell us what you&apos;re building and what you need delivered — {SITE.contactPerson} and the GSIM team
-            will follow up with a tailored bulk supply quote.
+            will follow up with a tailored bulk supply quote. Call or WhatsApp for the fastest response, or use the
+            form below for a detailed, written requirement.
           </p>
         </div>
       </section>
@@ -40,7 +41,8 @@ export default function ContactPage() {
       <section className="bg-white">
         <div className="mx-auto grid max-w-[1600px] grid-cols-1 gap-16 px-6 py-20 md:px-12 lg:grid-cols-[1fr_1.3fr] lg:py-28">
           <div>
-            <dl className="flex flex-col gap-6 border-t border-border pt-6 text-[0.9375rem]">
+            <address className="block not-italic">
+              <dl className="flex flex-col gap-6 border-t border-border pt-6 text-[0.9375rem]">
               <div>
                 <dt className="text-xs uppercase tracking-[0.15em] text-primary/50">Phone</dt>
                 <dd className="mt-1">
@@ -95,6 +97,7 @@ export default function ContactPage() {
                 </dd>
               </div>
             </dl>
+            </address>
 
             <div className="mt-8 aspect-[4/3] w-full overflow-hidden border border-border">
               <iframe

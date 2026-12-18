@@ -12,7 +12,7 @@ import {SITE} from '@/lib/site-config';
 export const metadata = pageMetadata({
   title: 'About GSIM',
   description:
-    'GS Infra and Minerals (GSIM) supplies bulk construction materials to builders, developers and contractors in Hyderabad, Telangana and nationwide — a single point of procurement across every core material category.',
+    'GS Infra and Minerals (GSIM) supplies bulk construction materials to builders in Hyderabad, Telangana and nationwide — one point of procurement, every material.',
   path: '/about',
 });
 

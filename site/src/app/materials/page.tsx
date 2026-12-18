@@ -10,7 +10,7 @@ import {breadcrumbJsonLd, pageMetadata} from '@/lib/seo';
 export const metadata = pageMetadata({
   title: 'Material Solutions',
   description:
-    'Cement, bricks, blocks, construction mixtures, steel & TMT bars, tiles, flooring and parking pavers — bulk material solutions from GSIM, supplied across Hyderabad, Telangana and nationwide.',
+    'Cement, bricks, blocks, steel & TMT bars, tiles, flooring and pavers — bulk material solutions from GSIM across Hyderabad, Telangana and nationwide.',
   path: '/materials',
 });
 

@@ -26,7 +26,7 @@ const plexSans = IBM_Plex_Sans({
 
 const homeTitle = "GSIM Construction Materials";
 const homeDescription =
-  "GSIM supplies bulk construction materials — cement, bricks, blocks, steel, TMT bars, tiles and pavers — to builders and developers across Hyderabad, Telangana and nationwide, for houses, villas, gated communities, apartments and commercial developments.";
+  "GSIM supplies bulk construction materials — cement, bricks, blocks, steel, tiles and pavers — to builders across Hyderabad, Telangana and nationwide.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

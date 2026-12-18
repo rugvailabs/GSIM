@@ -7,7 +7,7 @@ import {breadcrumbJsonLd, pageMetadata} from '@/lib/seo';
 export const metadata = pageMetadata({
   title: 'Industries We Serve',
   description:
-    'GSIM supplies bulk construction materials for independent houses, villas, gated communities, apartments and commercial developments across Hyderabad, Telangana and nationwide.',
+    'GSIM supplies bulk construction materials for houses, villas, gated communities, apartments and commercial developments across Hyderabad and Telangana.',
   path: '/industries',
 });
 
@@ -31,6 +31,11 @@ export default function IndustriesPage() {
           <h1 className="mt-5 max-w-2xl font-heading text-[clamp(2rem,4.5vw,3.5rem)] leading-[1.05] tracking-tight text-white">
             Five project types. One material supply relationship.
           </h1>
+          <p className="mt-5 max-w-lg text-white/80">
+            Independent houses, villas, gated communities, apartments and commercial developments each draw on
+            GSIM&apos;s material range differently — in different quantities, sequencing and coordination. The five
+            profiles below set out how the supply pattern changes by project type.
+          </p>
         </div>
       </section>
 

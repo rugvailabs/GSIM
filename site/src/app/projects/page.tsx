@@ -34,6 +34,11 @@ export default function ProjectsPage() {
           <h1 className="mt-5 max-w-2xl font-heading text-[clamp(2rem,4.5vw,3.5rem)] leading-[1.05] tracking-tight text-white">
             Where our materials apply.
           </h1>
+          <p className="mt-5 max-w-lg text-white/80">
+            Materials apply differently at every stage of a build — different categories, different volumes,
+            different timing. This page sets out both views: by the kind of project they&apos;re supplied for, and
+            by the construction stage they arrive at.
+          </p>
         </div>
       </section>
 
@@ -64,11 +69,14 @@ export default function ProjectsPage() {
                 key={stage.stage}
                 className="grid grid-cols-1 gap-3 py-6 sm:grid-cols-[1fr_2fr] sm:items-baseline sm:gap-10"
               >
-                <div className="flex items-baseline gap-4">
-                  <span className="font-heading text-sm tabular-nums text-primary/40">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
-                  <h3 className="font-heading text-xl tracking-tight text-[#01295B]">{stage.title}</h3>
+                <div>
+                  <div className="flex items-baseline gap-4">
+                    <span className="font-heading text-sm tabular-nums text-primary/40">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <h3 className="font-heading text-xl tracking-tight text-[#01295B]">{stage.title}</h3>
+                  </div>
+                  <p className="mt-2 max-w-md text-sm text-primary/70">{stage.description}</p>
                 </div>
                 <ul className="flex flex-wrap gap-x-6 gap-y-2">
                   {stage.materials.map((material) => (

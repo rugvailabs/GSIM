@@ -1,4 +1,5 @@
 import type {Metadata} from 'next';
+import {MATERIALS} from '@/lib/materials';
 import {SITE, SITE_URL} from '@/lib/site-config';
 
 export function absoluteUrl(path: string): string {
@@ -54,6 +55,22 @@ export function organizationJsonLd() {
       {'@type': 'State', name: 'Telangana'},
       {'@type': 'Country', name: 'India'},
     ],
+    // Modeled as a Service catalog, not Product listings — GSIM has no
+    // published pricing or availability per item, and the one material with
+    // unconfirmed supply (Gypsum Plaster, status: 'pending-confirmation') is
+    // deliberately excluded so this never asserts an offer that isn't real.
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Material Solutions',
+      itemListElement: MATERIALS.filter((m) => m.status !== 'pending-confirmation').map((material) => ({
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: `${material.name} Supply`,
+          description: material.description,
+        },
+      })),
+    },
   };
 }
 

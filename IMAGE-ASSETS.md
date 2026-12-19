@@ -19,15 +19,15 @@ Supplied by the client (2026-12-18), replacing the general-purpose photos previo
 
 | Material | File | Subject |
 |---|---|---|
-| Cement | `cement-material.png` | Cement mixer pouring at an active site, bagged cement stacked in foreground |
-| Bricks | `bricks-material.png` | Worker laying a brick wall, stacked brick pallets |
-| Blocks | `blocks-material.png` | Workers laying concrete block wall, block pallets in foreground |
-| Construction Mixtures | `mixtures-material.png` | Aggregate/sand/cement buckets, mixer, worker plastering a wall |
-| Steel & TMT Bars | `steel-material.png` | Bundled rebar at a site, worker cutting rebar, structural frame behind |
-| Tiles | `tiles-material.png` | Worker tiling a wall, tile samples and tools in foreground |
-| Gypsum Plaster | `gypsum-plaster-material.png` | Plastered interior room, gypsum bags and trowel |
+| Cement | `cement-material.webp` | Cement mixer pouring at an active site, bagged cement stacked in foreground |
+| Bricks | `bricks-material.webp` | Worker laying a brick wall, stacked brick pallets |
+| Blocks | `blocks-material.webp` | Workers laying concrete block wall, block pallets in foreground |
+| Construction Mixtures | `mixtures-material.webp` | Aggregate/sand/cement buckets, mixer, worker plastering a wall |
+| Steel & TMT Bars | `steel-material.webp` | Bundled rebar at a site, worker cutting rebar, structural frame behind |
+| Tiles | `tiles-material.webp` | Worker tiling a wall, tile samples and tools in foreground |
+| Gypsum Plaster | `gypsum-plaster-material.webp` | Plastered interior room, gypsum bags and trowel |
 
-**Not yet covered** — Flooring and Parking Pavers have no dedicated photo supplied; they continue to use general-purpose images (`gsim6.png` and `gsim8.png` respectively — see table below). Supply dedicated photography for these two to complete the set.
+**Not yet covered** — Flooring and Parking Pavers have no dedicated photo supplied; they continue to use general-purpose images (`villa-apartment-community-dusk.webp` and `aerial-development-construction-cranes.webp` respectively — see table below). Supply dedicated photography for these two to complete the set.
 
 **Note:** the supplied folder was named `Material Solutions/` with per-word-capitalized filenames (e.g. `Gypsum Plaster.png`) — renamed to `public/materials/<slug>-material.png` (lowercase, no spaces) since spaces in a path break as a URL; same issue and fix as the earlier `ACC-Footer 1.webp` rename.
 
@@ -71,27 +71,27 @@ Used only by the Construction Journey section on Home (`ConstructionJourney.tsx`
 
 | File | Native size | Subject | Used on |
 |---|---|---|---|
-| `gs-infra-minerals-logo.png` | 2170×725, transparent background | Current "GS Infra and Minerals" logo lockup (navy wordmark + amber icons, full "Premier Cement Supplier Nationwide" tagline) | Header (direct, ivory bg) and Footer (wrapped in a `bg-white p-3` card in `SiteFooter.tsx` — navy lettering needs a light backing on the navy footer, same reasoning `logo-gsim.png` used to document). Supplied (2026-12-18) as `GS-Infra&Minerals.png`; renamed to drop the `&`, same reasoning as the earlier `ACC-Footer 1.webp` rename. |
+| `gs-infra-minerals-logo.webp` | 2170×725, transparent background | Current "GS Infra and Minerals" logo lockup (navy wordmark + amber icons, full "Premier Cement Supplier Nationwide" tagline) | Header (direct, ivory bg) and Footer (wrapped in a `bg-white p-3` card in `SiteFooter.tsx` — navy lettering needs a light backing on the navy footer, same reasoning `logo-gsim.png` used to document). Supplied (2026-12-18) as `GS-Infra&Minerals.png`; renamed to drop the `&`, same reasoning as the earlier `ACC-Footer 1.webp` rename. |
 | `GSIMLOGO.png` | 1535×1024, transparent background | Superseded logo lockup, no longer referenced in code | Unused — kept in case of rollback |
 | `logo-gsim.png` | 1536×1024, white card background | Superseded logo lockup, no longer referenced in code | Unused — kept in case of rollback |
-| `gsim7.png` | 1750×900 | Materials yard at golden hour: trucks, cement, bricks, forklift, crane | Home hero; Materials page CTA band; Projects page CTA band |
-| `gsim-image4.png` | 1690×950 | Staff reviewing plans at a materials yard | Home + About editorial intro; Projects gallery — "Villas" |
-| `gsim-image3.png` | 1690×950 | Close-up: cement, brick, block, rebar, stone slabs, aggregate | Materials page masthead; Projects gallery — "Commercial" |
-| `gsim-image1.png` | 1750×900 | Yard overview: cement bags, brick, TMT coils, pavers, forklift | Capabilities masthead; Projects gallery — "Residential" |
-| `gsim6.png` | 1750×900 | Villas and towers at dusk, landscaped street | Home + Industries + About — "Independent Houses"; Material Explorer/detail — "Flooring"; Projects gallery — "Residential" |
-| `GSIM-image.png` | 1690×950 | Gated community street, apartments + villas, dusk | Industries page masthead + "Villas"; Projects gallery — "Villas" |
-| `gsim8.png` | 1690×950 | Aerial dusk view: active cranes beside finished towers/villas/clubhouse | Home + About + Industries CTA bands — "Gated Communities"; Material Explorer/detail — "Parking Pavers"; Projects gallery — "Apartments" |
-| `gsim-image5.png` | 1750×900 | Villas + mid-rise construction, crane, trucks | Projects page masthead; Home + Industries + About — "Apartments"; Projects gallery — "Apartments" |
-| `gsim-image2.png` | 1690×950 | Villas, apartment towers, glass commercial building under construction | About + Capabilities CTA bands; Home + Industries + About — "Commercial Developments"; Projects gallery — "Commercial" |
+| `materials-yard-sunrise.webp` | 1750×900 | Materials yard at golden hour: trucks, cement, bricks, forklift, crane | Home hero; Materials page CTA band; Projects page CTA band |
+| `engineers-reviewing-site-plans.webp` | 1690×950 | Staff reviewing plans at a materials yard | Home + About editorial intro; Projects gallery — "Villas" |
+| `cement-bricks-blocks-tiles-stacked.webp` | 1690×950 | Close-up: cement, brick, block, rebar, stone slabs, aggregate | Materials page masthead; Projects gallery — "Commercial" |
+| `materials-yard-trucks-loading.webp` | 1750×900 | Yard overview: cement bags, brick, TMT coils, pavers, forklift | Capabilities masthead; Projects gallery — "Residential" |
+| `villa-apartment-community-dusk.webp` | 1750×900 | Villas and towers at dusk, landscaped street | Home + Industries + About — "Independent Houses"; Material Explorer/detail — "Flooring"; Projects gallery — "Residential" |
+| `gated-community-street-apartments-villas.webp` | 1690×950 | Gated community street, apartments + villas, dusk | Industries page masthead + "Villas"; Projects gallery — "Villas" |
+| `aerial-development-construction-cranes.webp` | 1690×950 | Aerial dusk view: active cranes beside finished towers/villas/clubhouse | Home + About + Industries CTA bands — "Gated Communities"; Material Explorer/detail — "Parking Pavers"; Projects gallery — "Apartments" |
+| `villa-apartments-construction-site.webp` | 1750×900 | Villas + mid-rise construction, crane, trucks | Projects page masthead; Home + Industries + About — "Apartments"; Projects gallery — "Apartments" |
+| `villa-street-towers-construction.webp` | 1690×950 | Villas, apartment towers, glass commercial building under construction | About + Capabilities CTA bands; Home + Industries + About — "Commercial Developments"; Projects gallery — "Commercial" |
 
-## Asset register — favicon (`public/images/gsim-favicon.png` → `site/src/app/`)
+## Asset register — favicon (`public/images/gsim-app-icon-mark.webp` → `site/src/app/`)
 
-Supplied (2026-12-18) as `public/images/gsim-favicon.png` (1254×1254, navy rounded-square app-icon with white "GSIM" wordmark). Wired via Next.js's file-convention icons (no `metadata.icons` code needed):
+Supplied (2026-12-18) as `public/images/gsim-app-icon-mark.webp` (navy rounded-square app-icon with white "GSIM" wordmark; source resized from 1254×1254 to 512×512 and re-encoded lossless WebP on 2026-12-19 — ample for its largest actual use at 112px in `IntroOverlay.tsx`, cut from 1.3MB to ~140KB). Wired via Next.js's file-convention icons (no `metadata.icons` code needed):
 
 | File | Derived from | Purpose |
 |---|---|---|
-| `site/src/app/icon.png` | `gsim-favicon.png`, resized to 512×512 | Modern `<link rel="icon">` (PNG) |
-| `site/src/app/favicon.ico` | `gsim-favicon.png`, multi-res (16/32/48/64px) | Legacy `/favicon.ico` request, browser tab icon |
+| `site/src/app/icon.png` | `gsim-app-icon-mark.webp`, resized to 512×512 | Modern `<link rel="icon">` (PNG) |
+| `site/src/app/favicon.ico` | `gsim-app-icon-mark.webp`, multi-res (16/32/48/64px) | Legacy `/favicon.ico` request, browser tab icon |
 
 Both replace Next.js's default placeholder icon that shipped with the project scaffold.
 
@@ -109,26 +109,26 @@ Supplied (2026-12-18) in `site/public/images/` but not wired into any page yet:
 
 | Page | Masthead/hero image | Notes |
 |---|---|---|
-| Home (`/`) | `gsim7.png` | Material Explorer uses per-material photos from `public/materials/` where supplied |
-| About (`/about`) | `gsim8.png` | |
-| Material Solutions (`/materials`) | `gsim-image3.png` | Each material's detail section uses its dedicated photo from `public/materials/` (7 of 9 covered — see that register) |
-| Industries We Serve (`/industries`) | `GSIM-image.png` | Sticky crossfade reuses each industry's homepage image |
-| Our Capabilities (`/capabilities`) | `gsim-image1.png` | No material/industry photography — typographic/editorial only |
-| Projects & Applications (`/projects`) | `gsim-image5.png` | 8-image filterable gallery, see `src/lib/projects.ts` |
-| Contact (`/contact`) | `contact-banner.png` | Hard hat, blueprints and bricks at a site; Google Maps embed further down the page for the actual location |
+| Home (`/`) | `materials-yard-sunrise.webp` | Material Explorer uses per-material photos from `public/materials/` where supplied |
+| About (`/about`) | `aerial-development-construction-cranes.webp` | |
+| Material Solutions (`/materials`) | `cement-bricks-blocks-tiles-stacked.webp` | Each material's detail section uses its dedicated photo from `public/materials/` (7 of 9 covered — see that register) |
+| Industries We Serve (`/industries`) | `gated-community-street-apartments-villas.webp` | Sticky crossfade reuses each industry's homepage image |
+| Our Capabilities (`/capabilities`) | `materials-yard-trucks-loading.webp` | No material/industry photography — typographic/editorial only |
+| Projects & Applications (`/projects`) | `villa-apartments-construction-site.webp` | 8-image filterable gallery, see `src/lib/projects.ts` |
+| Contact (`/contact`) | `contact-banner.webp` | Hard hat, blueprints and bricks at a site; Google Maps embed further down the page for the actual location |
 
 ## Known gaps / requests for final photography
 
 Recommended resolution/aspect ratio for all replacements: **16:9 or 4:3, ≥2000px on the long edge**, so the same crops work across hero/masthead bands, 4:3 material panels, and square/portrait industry crops without layout changes.
 
 - [ ] Dedicated photography for **Flooring** and **Parking Pavers** — the only two material categories still on general-purpose images (see the material-specific register above).
-- [x] A transparent-background version of the logo — supplied as `GSIMLOGO.png` (2026-12-18), then superseded by `gs-infra-minerals-logo.png` (2026-12-18), now used in header and footer. Still only a nav-bar-height lockup, not a true overlay-on-photography header (header background stays solid ivory).
-- [x] A favicon — supplied as `gsim-favicon.png` (2026-12-18), wired as `site/src/app/icon.png` + `favicon.ico`, replacing Next.js's default placeholder.
-- [ ] Gypcrete / Gypsum Plaster specific *product* photography (bag/finish close-up) — the current `gypsum-plaster-material.png` is a general plastering/interior shot, not a Gypcrete-branded product photo.
+- [x] A transparent-background version of the logo — supplied as `GSIMLOGO.png` (2026-12-18), then superseded by `gs-infra-minerals-logo.webp` (2026-12-18), now used in header and footer. Still only a nav-bar-height lockup, not a true overlay-on-photography header (header background stays solid ivory).
+- [x] A favicon — supplied as `gsim-app-icon-mark.webp` (2026-12-18), wired as `site/src/app/icon.png` + `favicon.ico`, replacing Next.js's default placeholder.
+- [ ] Gypcrete / Gypsum Plaster specific *product* photography (bag/finish close-up) — the current `gypsum-plaster-material.webp` is a general plastering/interior shot, not a Gypcrete-branded product photo.
 - [x] Cement brand logos — supplied (2026-12-18) and live in `site/public/brands/`; see the dedicated register above. Usage-rights confirmation for these trademarks is still the client's responsibility.
 - [x] Distinct photography per material category — 7 of 9 now covered via `public/materials/` (2026-12-18); Flooring and Parking Pavers remain outstanding (see above).
 - [ ] Real completed-project photography, once available, to replace the "illustrative imagery" framing on the Projects & Applications page.
-- [x] A dedicated Contact-page masthead photo — supplied as `contact-banner.png` (2026-12-18), replacing the solid-navy header.
+- [x] A dedicated Contact-page masthead photo — supplied as `contact-banner.webp` (2026-12-18), replacing the solid-navy header.
 - [ ] **Construction Journey photorealistic villa renders** (2026-12-18, supersedes the earlier 3D-visualization entry): the 3D scene was rejected and replaced with an image-crossfade section (see DESIGN.md "Construction Journey — image scrollytelling (v3)"). Six photorealistic renders of one modern two-storey villa are needed at `public/construction-journey/01-foundation.webp` through `06-final-finishing.webp` — same camera, dimensions, lighting, composition and background across all six, showing foundation → structural frame → floor slabs → walls/openings → interior surfaces → a fully finished villa. Currently filled with clearly-labeled temporary schematic placeholders (see the dedicated register above); this is a blocking gap, not optional.
 
 ## Optimization

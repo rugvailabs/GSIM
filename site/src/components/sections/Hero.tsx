@@ -128,7 +128,7 @@ export function Hero() {
       <div ref={imageRef} className="absolute inset-0 overflow-hidden">
         <div ref={zoomRef} className="absolute -inset-[3%]">
           <Image
-            src="/images/gsim7.png"
+            src="/images/materials-yard-sunrise.webp"
             alt="GSIM materials yard at dusk — loaded trucks, stacked cement and brick, a crane under construction behind"
             fill
             priority

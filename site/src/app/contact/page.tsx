@@ -18,7 +18,7 @@ export default function ContactPage() {
       <JsonLd data={breadcrumbJsonLd([{name: 'Home', path: '/'}, {name: 'Contact', path: '/contact'}])} />
       <section className="relative isolate flex min-h-[50svh] flex-col justify-end overflow-hidden bg-[#01295B]">
         <BannerMedia
-          src="/images/contact-banner.png"
+          src="/images/contact-banner.webp"
           alt="Illustrative photograph of a site hard hat, blueprints and bricks staged at a construction site at sunrise"
           zoomOrigin="right center"
           focalPoint="68% 50%"

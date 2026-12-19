@@ -62,8 +62,6 @@ export function ConstructionJourney() {
                   alt={`${item.title} stage of the villa build`}
                   fill
                   sizes="(min-width: 1024px) 58vw, 100vw"
-                  priority={index === 0}
-                  loading={index === 0 ? undefined : 'eager'}
                   className={`object-contain transition-opacity duration-700 ease-out ${
                     effectiveStage === index ? 'opacity-100' : 'opacity-0'
                   }`}

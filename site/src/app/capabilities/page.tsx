@@ -19,7 +19,7 @@ export default function CapabilitiesPage() {
       />
       <section className="relative isolate flex min-h-[50svh] flex-col justify-end overflow-hidden bg-inverted">
         <BannerMedia
-          src="/images/gsim-image1.png"
+          src="/images/materials-yard-trucks-loading.webp"
           alt="Illustrative photograph of a materials yard with trucks, forklift and staged cement, brick and steel"
           zoomOrigin="top left"
           focalPoint="50% 45%"
@@ -87,7 +87,7 @@ export default function CapabilitiesPage() {
       <QuoteCtaBand
         heading="Have a multi-material requirement?"
         body="Share your project type, quantities and delivery location — we'll coordinate the supply plan."
-        image="/images/gsim-image2.png"
+        image="/images/villa-street-towers-construction.webp"
         imageAlt="Illustrative photograph of villas, apartment towers and a commercial building under construction"
       />
     </>

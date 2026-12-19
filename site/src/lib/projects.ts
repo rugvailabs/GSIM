@@ -8,42 +8,42 @@ export type ProjectImage = {
 
 export const PROJECT_GALLERY: ProjectImage[] = [
   {
-    image: '/images/gsim6.png',
+    image: '/images/villa-apartment-community-dusk.webp',
     category: 'Residential',
     caption: 'Independent housing — low-rise residential streets at completion.',
   },
   {
-    image: '/images/gsim-image1.png',
+    image: '/images/materials-yard-trucks-loading.webp',
     category: 'Residential',
     caption: 'Bulk materials staged for active residential construction.',
   },
   {
-    image: '/images/GSIM-image.png',
+    image: '/images/gated-community-street-apartments-villas.webp',
     category: 'Villas',
     caption: 'Villa development — gated street with landscaped frontage.',
   },
   {
-    image: '/images/gsim-image4.png',
+    image: '/images/engineers-reviewing-site-plans.webp',
     category: 'Villas',
     caption: 'Site coordination for a villa-scale development.',
   },
   {
-    image: '/images/gsim-image5.png',
+    image: '/images/villa-apartments-construction-site.webp',
     category: 'Apartments',
     caption: 'Mid-rise apartment construction alongside finished villas.',
   },
   {
-    image: '/images/gsim8.png',
+    image: '/images/aerial-development-construction-cranes.webp',
     category: 'Apartments',
     caption: 'High-rise apartment towers under construction at dusk.',
   },
   {
-    image: '/images/gsim-image2.png',
+    image: '/images/villa-street-towers-construction.webp',
     category: 'Commercial',
     caption: 'Commercial and mixed-use development under construction.',
   },
   {
-    image: '/images/gsim-image3.png',
+    image: '/images/cement-bricks-blocks-tiles-stacked.webp',
     category: 'Commercial',
     caption: 'Materials staged for commercial-scale project supply.',
   },

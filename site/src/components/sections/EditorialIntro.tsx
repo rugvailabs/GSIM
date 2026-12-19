@@ -40,7 +40,7 @@ export function EditorialIntro() {
 
         <RevealImage variant="zoom-reveal" className="relative min-h-[320px] lg:col-span-7 lg:min-h-[640px]">
           <Image
-            src="/images/gsim-image4.png"
+            src="/images/engineers-reviewing-site-plans.webp"
             alt="Illustrative photograph — site staff reviewing material plans at a construction materials yard"
             fill
             sizes="(min-width: 1024px) 58vw, 100vw"

@@ -22,7 +22,7 @@ export default function MaterialsPage() {
       />
       <section className="relative isolate flex min-h-[50svh] flex-col justify-end overflow-hidden bg-inverted">
         <BannerMedia
-          src="/images/gsim-image3.png"
+          src="/images/cement-bricks-blocks-tiles-stacked.webp"
           alt="Illustrative close-up photograph of cement, brick, block, steel and aggregate stacked at a materials yard"
           zoomOrigin="bottom left"
           focalPoint="50% 60%"
@@ -48,7 +48,7 @@ export default function MaterialsPage() {
       <QuoteCtaBand
         heading="Need a bulk quote across more than one material?"
         body="Tell us your project type, volume and timeline — we'll put together a supply plan across every category you need."
-        image="/images/gsim7.png"
+        image="/images/materials-yard-sunrise.webp"
         imageAlt="Illustrative photograph of a GSIM-style materials yard at dusk with loaded trucks"
       />
     </>

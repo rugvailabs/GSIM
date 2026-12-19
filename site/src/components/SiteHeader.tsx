@@ -44,7 +44,7 @@ export function SiteHeader() {
           heading={
             <Link href="/" aria-label="GSIM Construction Materials — home" className="flex items-center">
               <Image
-                src="/images/gs-infra-minerals-logo.png"
+                src="/images/gs-infra-minerals-logo.webp"
                 alt="GS Infra and Minerals"
                 width={2170}
                 height={725}

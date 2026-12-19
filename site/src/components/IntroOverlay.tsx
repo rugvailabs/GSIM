@@ -152,7 +152,7 @@ export function IntroOverlay() {
         </svg>
 
         <div ref={logoMask} className="relative h-24 w-24 sm:h-28 sm:w-28">
-          <Image src="/images/gsim-favicon.png" alt="GSIM" fill priority sizes="112px" className="object-contain" />
+          <Image src="/images/gsim-app-icon-mark.webp" alt="GSIM" fill priority sizes="112px" className="object-contain" />
         </div>
 
         <div ref={textWrap} className="flex flex-col items-center gap-2 text-center opacity-0">

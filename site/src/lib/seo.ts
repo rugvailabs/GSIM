@@ -11,7 +11,7 @@ export function absoluteUrl(path: string): string {
 // enough to the 1.91:1 OG ratio that platforms render it without awkward
 // cropping.
 export const DEFAULT_OG_IMAGE = {
-  url: absoluteUrl('/images/gsim7.png'),
+  url: absoluteUrl('/images/materials-yard-sunrise.webp'),
   width: 1750,
   height: 900,
   alt: 'GSIM materials yard — loaded trucks, stacked cement and brick, a crane under construction behind',
@@ -32,8 +32,8 @@ export function organizationJsonLd() {
     name: SITE.companyLegalName,
     alternateName: SITE.brand,
     url: SITE_URL,
-    logo: absoluteUrl('/images/gs-infra-minerals-logo.png'),
-    image: absoluteUrl('/images/gsim7.png'),
+    logo: absoluteUrl('/images/gs-infra-minerals-logo.webp'),
+    image: absoluteUrl('/images/materials-yard-sunrise.webp'),
     description:
       'Bulk construction material supplier — cement, bricks, blocks, mixtures, steel & TMT bars, tiles, flooring and parking pavers — for houses, villas, gated communities, apartments and commercial developments.',
     telephone: SITE.phonePrimary,

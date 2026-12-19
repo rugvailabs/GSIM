@@ -14,7 +14,7 @@ export function SiteFooter() {
           <div className="max-w-sm">
             <div className="inline-block bg-white p-3">
               <Image
-                src="/images/gs-infra-minerals-logo.png"
+                src="/images/gs-infra-minerals-logo.webp"
                 alt="GS Infra and Minerals"
                 width={2170}
                 height={725}

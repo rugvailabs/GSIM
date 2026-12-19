@@ -22,7 +22,7 @@ export default function AboutPage() {
       <JsonLd data={breadcrumbJsonLd([{name: 'Home', path: '/'}, {name: 'About GSIM', path: '/about'}])} />
       <section className="relative isolate flex min-h-[60svh] flex-col justify-end overflow-hidden bg-inverted">
         <BannerMedia
-          src="/images/gsim8.png"
+          src="/images/aerial-development-construction-cranes.webp"
           alt="Illustrative aerial photograph — active cranes beside finished towers and villas at dusk"
           zoomOrigin="top right"
           focalPoint="60% 35%"
@@ -57,7 +57,7 @@ export default function AboutPage() {
             className="relative min-h-[320px] lg:col-span-7 lg:min-h-[480px]"
           >
             <Image
-              src="/images/gsim-image4.png"
+              src="/images/engineers-reviewing-site-plans.webp"
               alt="Illustrative photograph — site staff reviewing material plans at a construction materials yard"
               fill
               sizes="(min-width: 1024px) 58vw, 100vw"
@@ -122,7 +122,7 @@ export default function AboutPage() {
       <QuoteCtaBand
         heading="Building houses, villas, apartments or commercial space?"
         body="Tell us what you're building and what you need delivered — our team will follow up with a tailored bulk supply quote."
-        image="/images/gsim-image2.png"
+        image="/images/villa-street-towers-construction.webp"
         imageAlt="Illustrative photograph of villas, apartment towers and a commercial building under construction"
       />
     </>

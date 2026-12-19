@@ -4,9 +4,9 @@ export type Application = {
 };
 
 export const APPLICATIONS: Application[] = [
-  {image: '/images/gsim-image1.png', caption: 'Materials staged and dispatched for active construction sites.'},
-  {image: '/images/GSIM-image.png', caption: 'Independent housing and villa developments.'},
-  {image: '/images/gsim6.png', caption: 'Low-rise residential and gated community phases.'},
-  {image: '/images/gsim8.png', caption: 'High-rise apartment construction, in progress alongside finished towers.'},
-  {image: '/images/gsim-image5.png', caption: 'Mixed residential developments at varying stages of completion.'},
+  {image: '/images/materials-yard-trucks-loading.webp', caption: 'Materials staged and dispatched for active construction sites.'},
+  {image: '/images/gated-community-street-apartments-villas.webp', caption: 'Independent housing and villa developments.'},
+  {image: '/images/villa-apartment-community-dusk.webp', caption: 'Low-rise residential and gated community phases.'},
+  {image: '/images/aerial-development-construction-cranes.webp', caption: 'High-rise apartment construction, in progress alongside finished towers.'},
+  {image: '/images/villa-apartments-construction-site.webp', caption: 'Mixed residential developments at varying stages of completion.'},
 ];

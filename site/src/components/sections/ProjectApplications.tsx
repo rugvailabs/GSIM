@@ -82,7 +82,6 @@ export function ProjectApplications() {
                 src={application.image}
                 alt={`Illustrative photograph — ${application.caption}`}
                 fill
-                loading="eager"
                 sizes="(min-width: 1024px) 30vw, (min-width: 640px) 48vw, 78vw"
                 className="object-cover"
               />

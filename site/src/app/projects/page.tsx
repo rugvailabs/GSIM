@@ -20,7 +20,7 @@ export default function ProjectsPage() {
       />
       <section className="relative isolate flex min-h-[50svh] flex-col justify-end overflow-hidden bg-inverted">
         <BannerMedia
-          src="/images/gsim-image5.png"
+          src="/images/villa-apartments-construction-site.webp"
           alt="Illustrative photograph of villas and mid-rise apartment construction with a crane"
           zoomOrigin="bottom right"
           focalPoint="55% 50%"
@@ -94,7 +94,7 @@ export default function ProjectsPage() {
       <QuoteCtaBand
         heading="Ready to supply your next project?"
         body="From foundation to finishing — tell us what you're building and we'll put a supply plan together."
-        image="/images/gsim7.png"
+        image="/images/materials-yard-sunrise.webp"
         imageAlt="Illustrative photograph of a GSIM-style materials yard at dusk with loaded trucks"
       />
     </>

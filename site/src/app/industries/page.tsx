@@ -19,7 +19,7 @@ export default function IndustriesPage() {
       />
       <section className="relative isolate flex min-h-[50svh] flex-col justify-end overflow-hidden bg-inverted">
         <BannerMedia
-          src="/images/GSIM-image.png"
+          src="/images/gated-community-street-apartments-villas.webp"
           alt="Illustrative photograph of a gated community street at dusk, apartments and villas"
           zoomOrigin="center"
           focalPoint="50% 40%"
@@ -44,7 +44,7 @@ export default function IndustriesPage() {
       <QuoteCtaBand
         heading="Whatever you're building, we can supply it."
         body="Tell us about your project — we'll match the right materials to the right stage of your build."
-        image="/images/gsim8.png"
+        image="/images/aerial-development-construction-cranes.webp"
         imageAlt="Illustrative aerial photograph of active construction cranes beside finished towers and villas"
       />
     </>

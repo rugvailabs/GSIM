@@ -4,7 +4,7 @@ import {useGSAP} from '@gsap/react';
 import gsap from 'gsap';
 import {ScrollTrigger} from 'gsap/ScrollTrigger';
 import Image from 'next/image';
-import {useRef, useState} from 'react';
+import {useEffect, useRef, useState} from 'react';
 import {CONSTRUCTION_STAGES} from '@/lib/journey';
 import {usePrefersReducedMotion} from '@/lib/usePrefersReducedMotion';
 
@@ -13,10 +13,39 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 export function ConstructionJourney() {
   const container = useRef<HTMLDivElement>(null);
   const [activeStage, setActiveStage] = useState(0);
+  // The crossfade only ever moves to a stage once its image has actually
+  // decoded — otherwise a slow network would fade straight into a blank
+  // frame mid-scroll.
+  const [displayStage, setDisplayStage] = useState(0);
+  const [loadedStages, setLoadedStages] = useState(() => CONSTRUCTION_STAGES.map(() => false));
+  // Flips true ~1 viewport before this section is actually visible, so all
+  // six frames are already fetched by the time the user scrolls into the
+  // sequence instead of racing the crossfade against the network.
+  const [shouldPreload, setShouldPreload] = useState(false);
   const reducedMotion = usePrefersReducedMotion();
   // Under reduced motion, show the completed building rather than driving
   // activeStage from scroll — see DESIGN.md's static-fallback rule.
   const effectiveStage = reducedMotion ? CONSTRUCTION_STAGES.length - 1 : activeStage;
+
+  useEffect(() => {
+    if (loadedStages[effectiveStage]) setDisplayStage(effectiveStage);
+  }, [effectiveStage, loadedStages]);
+
+  useEffect(() => {
+    const el = container.current;
+    // The image panel is hidden below `lg` (see the mobile-hide rule below) —
+    // never force-fetch six images on a phone that will never render them.
+    if (!el || !window.matchMedia('(min-width: 1024px)').matches) return undefined;
+    const observer = new IntersectionObserver(([entry]) => entry?.isIntersecting && setShouldPreload(true), {
+      rootMargin: '800px 0px',
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  function markLoaded(index: number) {
+    setLoadedStages((prev) => (prev[index] ? prev : prev.map((loaded, i) => (i === index ? true : loaded))));
+  }
 
   useGSAP(
     () => {
@@ -62,8 +91,12 @@ export function ConstructionJourney() {
                   alt={`${item.title} stage of the villa build`}
                   fill
                   sizes="(min-width: 1024px) 58vw, 100vw"
-                  className={`object-contain transition-opacity duration-700 ease-out ${
-                    effectiveStage === index ? 'opacity-100' : 'opacity-0'
+                  loading={shouldPreload ? 'eager' : 'lazy'}
+                  onLoad={() => markLoaded(index)}
+                  className={`object-contain transition-[opacity,transform] duration-[600ms] ease-out ${
+                    displayStage === index
+                      ? `opacity-100 ${reducedMotion ? '' : 'scale-100'}`
+                      : `opacity-0 ${reducedMotion ? '' : 'scale-[1.03]'}`
                   }`}
                 />
               ))}

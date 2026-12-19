@@ -58,14 +58,14 @@ Used only by the Construction Journey section on Home (`ConstructionJourney.tsx`
 
 | Stage | File | Status |
 |---|---|---|
-| 01 Foundation | `01-foundation.webp` | **AI-generated illustrative render** |
-| 02 Structural Framework | `02-structural-framework.webp` | **AI-generated illustrative render** |
-| 03 Floor Slabs | `03-floor-slabs.webp` | **AI-generated illustrative render** |
-| 04 Walls & Building Envelope | `04-walls-envelope.webp` | **AI-generated illustrative render** |
-| 05 Interior Surfaces | `05-interior-surfaces.webp` | **AI-generated illustrative render** |
-| 06 Final Finishing | `06-final-finishing.webp` | **AI-generated illustrative render** |
+| 01 Foundation | `01-foundation.webp` | **Supplied, licensing unconfirmed** |
+| 02 Structural Framework | `02-structural-framework.webp` | **Supplied, licensing unconfirmed** |
+| 03 Floor Slabs | `03-floor-slabs.webp` | **Supplied, licensing unconfirmed** |
+| 04 Walls & Building Envelope | `04-walls-envelope.webp` | **Supplied, licensing unconfirmed** |
+| 05 Interior Surfaces | `05-interior-surfaces.webp` | **Supplied, licensing unconfirmed** |
+| 06 Final Finishing | `06-final-finishing.webp` | **Supplied, licensing unconfirmed** |
 
-**Status note (2026-12-19):** the client intended to supply six photorealistic architectural renders at these exact filenames, but the files actually present at that path were corrupted — each was a generic "image unavailable" placeholder icon (SVG content) saved with a `.webp` extension, not real image data. Six flat schematic placeholders were used temporarily so the component could be built and tested honestly, then replaced with six AI-generated photorealistic renders of a modern two-storey villa (Higgsfield `nano_banana_3`, one text-to-image generation for stage 1, then five sequential image-to-image edits each chained from the previous stage's output to hold camera angle, plot, lighting and background fixed while progressing foundation → columns/beams → floor slabs → brick walls & openings → plastered/glazed shell → finished villa with driveway and landscaping). These are illustrative AI renders, not photography of an actual GSIM project — do not caption or describe them as real project photos anywhere on the site. If the client later supplies genuine architectural renders or real project photography of the same build, drop the files in at these same paths; no code changes required.
+**Status note (2026-12-19, second replacement):** this is the second image set at these paths. The first was six AI-generated renders (Higgsfield `nano_banana_3`, documented in DESIGN.md's git history) built after the client's originally-referenced files turned out to be corrupted placeholder icons. That set has now been replaced again with six higher-fidelity images of a different (more upscale) two-storey villa — same consistent camera angle, plot, neighbouring buildings and trees across all six, progressing foundation → structural frame → floor slabs/second level → brick envelope → plastered/glazed shell → finished villa with stone/timber cladding, landscaping and a paved driveway. These were provided directly (dropped into `public/construction-journey/` as `0N-slug.png.png`, PNG content despite the double extension) rather than generated in this session — original source, photographer/renderer, and license were **not provided** and have not been independently verified, consistent with this project's standing policy for all client-supplied photography (see the licensing note at the top of this file). Re-encoded to WebP (quality 84) at their native 1448×1086, fixing the double extension; no resizing. Do not caption these as real GSIM project photography unless the client confirms they depict an actual GSIM build. If the client later supplies genuine architectural renders or real project photography, drop the files in at these same six paths; no code changes required.
 
 ## Asset register — general photography (`public/images/`)
 

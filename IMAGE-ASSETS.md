@@ -58,14 +58,14 @@ Used only by the Construction Journey section on Home (`ConstructionJourney.tsx`
 
 | Stage | File | Status |
 |---|---|---|
-| 01 Foundation | `01-foundation.webp` | **Temporary** — schematic placeholder |
-| 02 Structural Framework | `02-structural-framework.webp` | **Temporary** — schematic placeholder |
-| 03 Floor Slabs | `03-floor-slabs.webp` | **Temporary** — schematic placeholder |
-| 04 Walls & Building Envelope | `04-walls-envelope.webp` | **Temporary** — schematic placeholder |
-| 05 Interior Surfaces | `05-interior-surfaces.webp` | **Temporary** — schematic placeholder |
-| 06 Final Finishing | `06-final-finishing.webp` | **Temporary** — schematic placeholder |
+| 01 Foundation | `01-foundation.webp` | **AI-generated illustrative render** |
+| 02 Structural Framework | `02-structural-framework.webp` | **AI-generated illustrative render** |
+| 03 Floor Slabs | `03-floor-slabs.webp` | **AI-generated illustrative render** |
+| 04 Walls & Building Envelope | `04-walls-envelope.webp` | **AI-generated illustrative render** |
+| 05 Interior Surfaces | `05-interior-surfaces.webp` | **AI-generated illustrative render** |
+| 06 Final Finishing | `06-final-finishing.webp` | **AI-generated illustrative render** |
 
-**Status note:** the client intended to supply six photorealistic architectural renders at these exact filenames, but the files actually present at that path were corrupted — each was a generic "image unavailable" placeholder icon (SVG content) saved with a `.webp` extension, not real image data. Six flat, clearly-labeled schematic placeholders (navy/amber/terracotta villa diagrams, each captioned "TEMPORARY PLACEHOLDER — architectural render pending") were generated at the same six paths so the component could be built and tested honestly. **Required spec for the real replacements** (per the client's brief): six photorealistic renders of the *same* modern two-storey villa, with identical camera perspective, building dimensions, lighting, composition and background across all six — showing, in order, (1) foundations, (2) columns/beams/structural frame, (3) floor slabs, (4) brick walls and window openings, (5) interior surfaces, (6) a fully finished, professionally designed completed villa. Dropping the six final files in at these same paths requires no code changes.
+**Status note (2026-12-19):** the client intended to supply six photorealistic architectural renders at these exact filenames, but the files actually present at that path were corrupted — each was a generic "image unavailable" placeholder icon (SVG content) saved with a `.webp` extension, not real image data. Six flat schematic placeholders were used temporarily so the component could be built and tested honestly, then replaced with six AI-generated photorealistic renders of a modern two-storey villa (Higgsfield `nano_banana_3`, one text-to-image generation for stage 1, then five sequential image-to-image edits each chained from the previous stage's output to hold camera angle, plot, lighting and background fixed while progressing foundation → columns/beams → floor slabs → brick walls & openings → plastered/glazed shell → finished villa with driveway and landscaping). These are illustrative AI renders, not photography of an actual GSIM project — do not caption or describe them as real project photos anywhere on the site. If the client later supplies genuine architectural renders or real project photography of the same build, drop the files in at these same paths; no code changes required.
 
 ## Asset register — general photography (`public/images/`)
 
